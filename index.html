@@ -1,0 +1,2530 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kererū's Advanced Global Connection Journey</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- Macron-Verified Typography (Kererū Playbook Rule 3): Lora 700 + Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Lora:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <style>
+        /* Kererū Playbook Rule 1 & Rule 5: Canopy Palette + Smartphone Vertical Scroll Hygiene */
+        html, body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: #f4f7f6; /* Kererū Canopy Soft Mist-Slate */
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            width: 100%;
+            height: 100%;
+            height: 100dvh;
+            overflow: hidden;
+            user-select: none;
+            -webkit-user-select: none;
+            overscroll-behavior-y: none;
+            touch-action: pan-y !important;
+        }
+
+        /* Macron-Locked Serif Headings: Native Lora 700, zero faux-bold synthesis */
+        h1, h2, h3, .serif-heading {
+            font-family: 'Lora', Georgia, serif;
+            font-weight: 700 !important;
+            font-synthesis: none;
+            line-height: 1.25;
+        }
+
+        /* Kererū Canopy Architectural Grid + Subtle Iridescent Emerald & Plum Canopy Light */
+        .canopy-grid {
+            background-image:
+                radial-gradient(circle at 12% 10%, rgba(16, 185, 129, 0.12) 0%, transparent 42%),
+                radial-gradient(circle at 88% 18%, rgba(112, 26, 117, 0.06) 0%, transparent 45%),
+                linear-gradient(to right, rgba(6, 95, 70, 0.065) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(6, 95, 70, 0.065) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+            z-index: 0;
+        }
+
+        .canopy-halo {
+            position: absolute;
+            top: -14%;
+            left: -10%;
+            width: 380px;
+            height: 380px;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.12) 0%, rgba(112, 26, 117, 0.06) 52%, rgba(255, 255, 255, 0) 74%);
+            border-radius: 50%;
+            animation: pulse-halo 7s ease-in-out infinite alternate;
+            pointer-events: none;
+            z-index: 0;
+        }
+        @keyframes pulse-halo {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.12); }
+        }
+
+        /* Composed Senior-Appropriate Motion (No Juvenile Frantic Bouncing) */
+        .animate-float { animation: float 5s ease-in-out infinite; transform-origin: bottom center; }
+        @keyframes float {
+            0% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-6px) scale(1.015); }
+            100% { transform: translateY(0px) scale(1); }
+        }
+
+        .animate-mastery-settle { animation: mastery-settle 0.65s cubic-bezier(0.22, 1, 0.36, 1) both; }
+        @keyframes mastery-settle {
+            0% { transform: scale(0.96); }
+            55% { transform: scale(1.06); }
+            100% { transform: scale(1); }
+        }
+
+        .animate-pulse-glow { animation: pulse-glow 3.2s ease-in-out infinite alternate; }
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 12px rgba(6, 95, 70, 0.16); }
+            100% { box-shadow: 0 0 24px rgba(112, 26, 117, 0.22); }
+        }
+
+        .game-btn {
+            box-shadow: 0 4px 0px rgba(6, 78, 59, 0.14);
+            transition: transform 0.12s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.12s ease, background-color 0.2s ease, border-color 0.2s ease;
+            touch-action: pan-y !important;
+        }
+        .game-btn:active:not(:disabled) {
+            transform: translateY(3px) !important;
+            box-shadow: 0 0px 0px rgba(6, 78, 59, 0.14) !important;
+        }
+
+        .level-locked { filter: grayscale(100%) opacity(0.58); pointer-events: none; }
+
+        .error-shake { animation: shake 0.36s cubic-bezier(.36,.07,.19,.97) both; }
+        @keyframes shake {
+            15%, 85% { transform: translate3d(-2px, 0, 0); }
+            30%, 70% { transform: translate3d(4px, 0, 0); }
+            45%, 60% { transform: translate3d(-5px, 0, 0); }
+        }
+
+        .screen-container { transition: transform 0.52s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.4s ease-in-out; }
+        .slide-in-right { transform: translateX(0%); opacity: 1; pointer-events: auto; }
+        .slide-out-left { transform: translateX(-100%); opacity: 0; pointer-events: none; }
+        .slide-out-right { transform: translateX(100%); opacity: 0; pointer-events: none; }
+
+        /* Tasteful Canopy-Motif Confetti */
+        .particle { position: absolute; pointer-events: none; animation: pop 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards; z-index: 100; font-size: 1.5rem; }
+        @keyframes pop {
+            0% { transform: translate(-50%, -50%) scale(0.55); opacity: 0.95; }
+            100% { transform: translate(var(--tx), var(--ty)) scale(1.25) rotate(var(--rot)); opacity: 0; }
+        }
+
+        .milestone-filled { filter: grayscale(0%) opacity(1) drop-shadow(0 0 5px rgba(15, 118, 110, 0.55)); transform: scale(1.1); transition: all 0.3s ease; }
+        .milestone-empty { filter: grayscale(100%) opacity(0.32); transform: scale(0.92); transition: all 0.25s ease; }
+
+        /* QA Phase 6 Smartphone Scroll System */
+        .scroll-area {
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior-y: contain;
+            touch-action: pan-y !important;
+            overflow-y: auto !important;
+            overflow-x: hidden;
+            height: 100%;
+        }
+        .scroll-area *, .scroll-area .game-btn {
+            touch-action: pan-y !important;
+        }
+        .scroll-area::-webkit-scrollbar { width: 9px; }
+        .scroll-area::-webkit-scrollbar-track { background: rgba(6, 95, 70, 0.08); border-radius: 10px; }
+        .scroll-area::-webkit-scrollbar-thumb { background: rgba(15, 118, 110, 0.38); border-radius: 10px; border: 2px solid transparent; background-clip: padding-box; }
+
+        /* Unified Narration Focus Halo (Iridescent Emerald-Plum Ring) */
+        .tts-active {
+            box-shadow: 0 0 0 4px rgba(112, 26, 117, 0.42), 0 0 0 8px rgba(16, 185, 129, 0.18) !important;
+            border-color: #701a75 !important;
+            transform: scale(1.008);
+            transition: all 0.22s ease-in-out;
+        }
+
+        /* Editorial Case Brief Pointer */
+        .case-brief-card { position: relative; }
+        .case-brief-card::after {
+            content: ''; position: absolute; bottom: -14px; left: 50%; transform: translateX(-50%);
+            border-width: 14px 14px 0; border-style: solid; border-color: #ffffff transparent transparent transparent;
+            display: block; width: 0; z-index: 1;
+        }
+        .case-brief-card::before {
+            content: ''; position: absolute; bottom: -19px; left: 50%; transform: translateX(-50%);
+            border-width: 18px 18px 0; border-style: solid; border-color: #0f766e transparent transparent transparent;
+            display: block; width: 0; z-index: 0;
+        }
+
+        .canopy-drift {
+            position: absolute; opacity: 0.16; animation: drift linear infinite;
+            pointer-events: none; z-index: 0; font-size: 2.4rem;
+            filter: drop-shadow(0 3px 5px rgba(6, 78, 59, 0.08));
+        }
+        @keyframes drift {
+            from { transform: translateX(-18vw) rotate(0deg); }
+            to { transform: translateX(118vw) rotate(240deg); }
+        }
+
+        #level-visual-glyph { font-size: 2.8rem; line-height: 1; }
+        @media (min-width: 640px) { #level-visual-glyph { font-size: 4rem; } }
+    </style>
+</head>
+<body>
+
+    <!-- Kererū Canopy Soft Mist-Slate & Iridescent Architectural Background -->
+    <div class="absolute inset-0 pointer-events-none overflow-hidden canopy-grid">
+        <div class="canopy-halo"></div>
+        <div class="canopy-drift" style="top: 16%; animation-duration: 58s;">🌿</div>
+        <div class="canopy-drift" style="top: 40%; animation-duration: 72s; animation-delay: -26s;">🌐</div>
+        <div class="canopy-drift" style="top: 64%; animation-duration: 64s; animation-delay: -14s;">🧭</div>
+        <div class="canopy-drift" style="top: 82%; animation-duration: 80s; animation-delay: -38s;">🕊️</div>
+        <div class="absolute bottom-0 w-full h-2/5 bg-gradient-to-t from-emerald-100/55 via-teal-50/20 to-transparent"></div>
+    </div>
+
+    <!-- 10 Endemic/Native Aotearoa Wildlife SVGs (Pure Solid Geometry, Zero <defs> Collisions) -->
+    <!-- Upgraded Flagship Kererū SVG: Iridescent Teal-Emerald Head, Bronze-Plum Neck Sheen, Crisp White Singlet, Crimson Beak & Feet, Canopy Berry Emblem -->
+    <template id="svg-kereru">
+        <svg viewBox="0 0 128 128" class="w-24 h-24 sm:w-32 sm:h-32 drop-shadow-xl" role="img" aria-label="Kererū">
+            <!-- Tail feathers -->
+            <path d="M26,84 L8,104 L28,106 L48,90 Z" fill="#1e293b"/>
+            <path d="M28,86 L15,101 L27,102 L44,89 Z" fill="#334155"/>
+            <!-- Canopy emerald mantle & back -->
+            <ellipse cx="62" cy="74" rx="34" ry="30" fill="#065f46"/>
+            <!-- Crisp snow-white chest singlet -->
+            <path d="M48,58 C43,76 54,99 78,96 C90,89 94,72 85,56 C74,52 58,52 48,58 Z" fill="#ffffff"/>
+            <path d="M51,62 C47,76 56,94 76,92 C85,86 88,73 81,60 Z" fill="#f8fafc"/>
+            <!-- Iridescent bronze-plum wing & shoulder sheen -->
+            <path d="M31,59 C26,75 40,91 61,88 C65,74 56,59 31,59 Z" fill="#701a75"/>
+            <path d="M35,63 C32,73 42,83 56,81 C58,72 51,63 35,63 Z" fill="#0f766e" opacity="0.78"/>
+            <path d="M39,68 Q47,72 54,68 M38,75 Q46,79 54,75" stroke="#a21caf" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.55"/>
+            <!-- Iridescent teal-emerald head & bronze-plum neck collar -->
+            <circle cx="76" cy="36" r="19" fill="#0f766e"/>
+            <path d="M60,44 C66,54 84,54 91,44 C88,53 77,58 67,56 C61,55 58,50 60,44 Z" fill="#881337"/>
+            <ellipse cx="76" cy="51" rx="17" ry="8" fill="#065f46"/>
+            <!-- Crimson beak with subtle pale tip -->
+            <path d="M93,32 L112,37 L92,43 Z" fill="#be123c"/>
+            <path d="M104,35 L112,37 L104,39.5 Z" fill="#fb7185"/>
+            <!-- Ruby eye ring & sharp pupil -->
+            <circle cx="82" cy="33" r="4.8" fill="#be123c"/>
+            <circle cx="82" cy="33" r="2.6" fill="#0f172a"/>
+            <circle cx="82.9" cy="32.1" r="1" fill="#ffffff"/>
+            <!-- Subtle canopy miro berry & leaf emblem beneath breast -->
+            <circle cx="102" cy="84" r="5" fill="#881337"/>
+            <circle cx="100.5" cy="82.5" r="1.4" fill="#fda4af"/>
+            <path d="M97,87 Q88,92 84,84 Q92,81 97,87 Z" fill="#059669"/>
+            <!-- Crimson feet -->
+            <path d="M58,101 L56,115 M50,115 L63,115 M73,101 L75,115 M69,115 L82,115" stroke="#be123c" stroke-width="3.8" stroke-linecap="round"/>
+        </svg>
+    </template>
+    <template id="svg-kekeno"><svg viewBox="0 0 100 100" class="w-24 h-24 sm:w-32 sm:h-32 drop-shadow-xl" role="img" aria-label="Kekeno"><path d="M10,85 C30,95 70,95 80,70 C90,40 75,20 60,25 C50,28 45,45 35,55 C20,70 10,70 10,85 Z" fill="#4a4441"/><path d="M40,70 C50,85 70,80 60,65 Z" fill="#302c2a"/><circle cx="65" cy="35" r="3" fill="#000"/><circle cx="80" cy="32" r="4" fill="#1a1a1a"/><path d="M82,35 L95,40 M82,38 L93,45" stroke="#000" stroke-width="1.5" stroke-linecap="round"/></svg></template>
+    <template id="svg-kiwi"><svg viewBox="0 0 100 100" class="w-24 h-24 sm:w-32 sm:h-32 drop-shadow-xl" role="img" aria-label="Kiwi"><path d="M40,75 L40,90 M35,90 L45,90 M60,75 L60,90 M55,90 L65,90" stroke="#d97736" stroke-width="4" stroke-linecap="round"/><ellipse cx="50" cy="55" rx="35" ry="25" fill="#5c4033"/><circle cx="25" cy="45" r="15" fill="#5c4033"/><path d="M12,50 Q5,65 2,80" stroke="#e8c39e" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="20" cy="42" r="2.5" fill="#000"/></svg></template>
+    <template id="svg-kakapo">
+        <svg viewBox="0 0 120 120" class="w-24 h-24 sm:w-32 sm:h-32 drop-shadow-xl" role="img" aria-label="Kākāpō">
+            <path d="M32,88 Q20,100 28,108 L46,98 Z" fill="#3f6212"/>
+            <ellipse cx="60" cy="70" rx="34" ry="36" fill="#4d7c0f"/>
+            <ellipse cx="56" cy="74" rx="25" ry="26" fill="#65a30d" opacity="0.78"/>
+            <path d="M40,68 Q46,64 52,68 M56,78 Q62,74 68,78 M44,84 Q50,80 56,84 M66,66 Q72,62 78,66" stroke="#365314" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.65"/>
+            <path d="M30,54 C20,66 22,86 38,94 C48,88 50,68 42,54 Z" fill="#3f6212"/>
+            <path d="M29,65 Q36,68 42,64 M28,76 Q36,79 43,75" stroke="#84cc16" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.62"/>
+            <circle cx="62" cy="38" r="24" fill="#65a30d"/>
+            <ellipse cx="62" cy="40" rx="19" ry="16" fill="#d9f99d" opacity="0.9"/>
+            <ellipse cx="62" cy="41" rx="16" ry="13" fill="#bef264" opacity="0.75"/>
+            <circle cx="53" cy="37" r="4" fill="#1a2e05"/>
+            <circle cx="71" cy="37" r="4" fill="#1a2e05"/>
+            <circle cx="54.2" cy="35.6" r="1.3" fill="#ffffff"/>
+            <circle cx="72.2" cy="35.6" r="1.3" fill="#ffffff"/>
+            <path d="M48,44 L42,46 M48,47 L43,50 M76,44 L82,46 M76,47 L81,50" stroke="#4d7c0f" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M56,42 Q62,38 68,42 L62,54 Z" fill="#fef3c7" stroke="#b45309" stroke-width="1.2"/>
+            <path d="M48,102 L46,112 M43,112 L52,112 M72,102 L74,112 M68,112 L77,112" stroke="#78350f" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+    </template>
+    <template id="svg-kea"><svg viewBox="0 0 100 100" class="w-24 h-24 sm:w-32 sm:h-32 drop-shadow-xl" role="img" aria-label="Kea"><path d="M40,80 L40,90 M55,80 L55,90" stroke="#333" stroke-width="4" stroke-linecap="round"/><path d="M20,60 L5,85 L25,75 Z" fill="#4d5e3c"/><ellipse cx="45" cy="55" rx="25" ry="30" fill="#5e6b45"/><path d="M35,45 C50,45 65,70 45,80 Z" fill="#5e6b45"/><path d="M40,55 C55,55 60,70 45,75 Z" fill="#d95e16"/><circle cx="60" cy="35" r="18" fill="#5e6b45"/><path d="M75,30 C90,30 90,50 80,55 C85,45 80,40 75,40 Z" fill="#4a4a4a"/><circle cx="65" cy="32" r="2.5" fill="#000"/><circle cx="55" cy="40" r="4" fill="#d95e16" opacity="0.6"/></svg></template>
+    <template id="svg-whio"><svg viewBox="0 0 100 100" class="w-24 h-24 sm:w-32 sm:h-32 drop-shadow-xl" role="img" aria-label="Whio"><ellipse cx="50" cy="60" rx="35" ry="25" fill="#5A6B7C"/><circle cx="75" cy="40" r="15" fill="#5A6B7C"/><path d="M70,55 Q80,80 40,85 Z" fill="#8B4513"/><path d="M85,35 Q98,40 88,45 Z" fill="#E6DCC8"/><circle cx="78" cy="35" r="2.5" fill="#000"/></svg></template>
+    <template id="svg-tui"><svg viewBox="0 0 100 100" class="w-24 h-24 sm:w-32 sm:h-32 drop-shadow-xl" role="img" aria-label="Tūī"><path d="M30,80 Q50,90 65,70 Q75,40 60,30 Q40,30 30,50 Z" fill="#1A2B3C"/><circle cx="55" cy="60" r="6" fill="#FFF"/><circle cx="65" cy="35" r="2" fill="#000"/><path d="M68,32 Q85,35 68,40 Z" fill="#111"/></svg></template>
+    <template id="svg-ruru"><svg viewBox="0 0 100 100" class="w-24 h-24 sm:w-32 sm:h-32 drop-shadow-xl" role="img" aria-label="Ruru"><ellipse cx="50" cy="65" rx="30" ry="25" fill="#5C4033"/><circle cx="50" cy="35" r="22" fill="#4A3020"/><circle cx="40" cy="35" r="8" fill="#F4C430"/><circle cx="60" cy="35" r="8" fill="#F4C430"/><circle cx="40" cy="35" r="3" fill="#000"/><circle cx="60" cy="35" r="3" fill="#000"/><path d="M45,45 L55,45 L50,55 Z" fill="#111"/></svg></template>
+    <template id="svg-takahe"><svg viewBox="0 0 100 100" class="w-24 h-24 sm:w-32 sm:h-32 drop-shadow-xl" role="img" aria-label="Takahē"><ellipse cx="45" cy="60" rx="35" ry="30" fill="#204070"/><ellipse cx="70" cy="40" rx="15" ry="18" fill="#204070"/><path d="M80,30 Q95,45 80,55 Z" fill="#C03030"/><circle cx="75" cy="35" r="2.5" fill="#000"/><path d="M35,80 L35,95 M55,80 L55,95" stroke="#C03030" stroke-width="4"/></svg></template>
+    <template id="svg-piwakawaka"><svg viewBox="0 0 100 100" class="w-24 h-24 sm:w-32 sm:h-32 drop-shadow-xl" role="img" aria-label="Pīwakawaka"><path d="M40,55 C40,40 50,30 65,30 C75,30 80,40 75,55 C70,70 50,75 40,55 Z" fill="#8B5A2B"/><path d="M60,35 C70,35 75,45 70,55 Z" fill="#4A3020"/><ellipse cx="55" cy="50" rx="15" ry="10" fill="#E6DCC8"/><path d="M75,45 L85,42 L78,50 Z" fill="#333"/><circle cx="65" cy="40" r="3" fill="#000"/><circle cx="66" cy="39" r="1" fill="#fff"/><path d="M45,55 C20,40 10,60 15,80 C30,70 45,75 55,65 Z" fill="#A08060"/><path d="M15,80 C25,85 45,85 55,75" fill="none" stroke="#fff" stroke-width="2"/><path d="M50,70 L45,85 M55,70 L55,85" stroke="#333" stroke-width="2"/></svg></template>
+
+    <!-- 5-Control Top-Right Utility Bar (Exact 320px collision-free sizing; decoupled Music & SFX) -->
+    <div class="absolute top-2 sm:top-4 right-2 sm:right-4 z-[60] flex gap-1 sm:gap-2 pointer-events-auto items-center">
+        <button id="btn-educator" type="button" data-silent-click="true" class="game-btn bg-fuchsia-900 hover:bg-fuchsia-800 text-white rounded-full w-7 h-7 sm:w-11 sm:h-11 flex items-center justify-center text-sm sm:text-xl border-2 border-white shadow-md" title="Educator Notes & Voice Settings" aria-label="Educator Notes and Voice Settings">🎓</button>
+        <button id="btn-music" type="button" data-silent-click="true" class="game-btn bg-emerald-800 hover:bg-emerald-700 text-white rounded-full w-7 h-7 sm:w-11 sm:h-11 flex items-center justify-center text-sm sm:text-xl border-2 border-white shadow-md" title="Toggle Ambient Music (Currently Off)" aria-label="Toggle Ambient Music" aria-pressed="false">🎵</button>
+        <button id="btn-sfx" type="button" data-silent-click="true" class="game-btn bg-teal-700 hover:bg-teal-600 text-white rounded-full w-7 h-7 sm:w-11 sm:h-11 flex items-center justify-center text-sm sm:text-xl border-2 border-white shadow-md ring-2 ring-fuchsia-300" title="Toggle Sound Effects (Currently On)" aria-label="Toggle Sound Effects" aria-pressed="true">🔔</button>
+        <button id="btn-speed" type="button" data-silent-click="true" class="game-btn bg-emerald-700 hover:bg-emerald-600 text-white rounded-full w-11 h-7 sm:w-auto sm:px-3.5 sm:h-11 flex items-center justify-center gap-0.5 sm:gap-1.5 text-xs sm:text-sm font-extrabold border-2 border-white shadow-md" title="Voice Speed: Senior Normal (1.04x)">
+            <span id="speed-icon" class="text-xs sm:text-base">🗣️</span>
+            <span id="speed-label" class="hidden sm:inline tracking-tight">Normal</span>
+            <span id="speed-short" class="sm:hidden text-[10px] font-black leading-none">1x</span>
+        </button>
+        <button id="btn-speech" type="button" data-silent-click="true" class="game-btn bg-teal-800 hover:bg-teal-700 text-white rounded-full w-7 h-7 sm:w-11 sm:h-11 flex items-center justify-center text-sm sm:text-xl border-2 border-white shadow-md" title="Read Aloud / Stop Narration" aria-label="Read Aloud">🔊</button>
+    </div>
+
+    <!-- MAIN HUB SCREEN -->
+    <div id="screen-hub" class="screen-container slide-in-right absolute inset-0 flex flex-col items-center pt-12 sm:pt-20 pb-3 z-20 pointer-events-none">
+        <div class="bg-white/95 p-4 sm:p-6 rounded-3xl shadow-xl border-2 sm:border-4 border-emerald-200 mb-3 sm:mb-4 text-center max-w-4xl mx-3 sm:mx-4 z-10 shrink-0 relative overflow-hidden pointer-events-auto">
+            <!-- Signature Kererū Plumage Top Bar -->
+            <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-emerald-700 via-teal-600 to-fuchsia-900"></div>
+
+            <!-- Flagship Kererū Hub Emblem + Series Metadata -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 mb-2">
+                <div id="hub-badge" class="w-16 h-16 sm:w-20 sm:h-20 shrink-0 flex items-center justify-center animate-float"></div>
+                <div class="text-center sm:text-left">
+                    <div class="flex flex-wrap items-center justify-center sm:justify-start gap-1.5 mb-1">
+                        <span class="inline-flex items-center gap-1 bg-emerald-50 text-emerald-900 text-[11px] sm:text-xs font-extrabold px-2.5 py-0.5 rounded-full border border-emerald-200 uppercase tracking-wider">
+                            <span>🌿</span> Kererū Series • Ages 15–18 (NZC L6–8)
+                        </span>
+                        <span class="inline-flex items-center gap-1 bg-fuchsia-50 text-fuchsia-950 text-[11px] sm:text-xs font-extrabold px-2.5 py-0.5 rounded-full border border-fuchsia-200 uppercase tracking-wider">
+                            <span>🧭</span> Core 50 • SOLO Progression
+                        </span>
+                    </div>
+                    <!-- pt-1.5 pb-0.5 protects Kererū macron inside bg-clip-text -->
+                    <h1 class="text-xl sm:text-3xl lg:text-4xl text-transparent bg-clip-text bg-gradient-to-r from-emerald-800 via-teal-700 to-fuchsia-900 pt-1.5 pb-0.5 serif-heading">Kererū's Advanced Global Connection Journey</h1>
+                </div>
+            </div>
+
+            <p class="text-slate-700 text-xs sm:text-base font-medium max-w-2xl mx-auto mb-3" id="hub-instruction">Kia ora, Policy Analyst. Evaluate 50 multi-variable case briefs spanning Aotearoa and global systems—progressing from SOLO Multistructural foundations to Extended Abstract strategic leadership.</p>
+
+            <!-- Live Dual Hub Progress Badge + QA Unlock Toggle + Reset Progress -->
+            <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
+                <div id="hub-progress-badge" class="bg-slate-50 text-emerald-950 border-2 border-emerald-200 rounded-full px-3.5 py-1 text-xs sm:text-sm font-extrabold">
+                    🛂 0 / 50 Concepts • 0 / 10 Modules
+                </div>
+                <button id="btn-qa-unlock" type="button" class="game-btn bg-fuchsia-50 hover:bg-fuchsia-100 text-fuchsia-950 border-2 border-fuchsia-300 rounded-full px-3.5 py-1 text-xs sm:text-sm font-extrabold flex items-center gap-1.5 shadow-sm" title="Educator / QA Mode: Unlock all 10 modules immediately">
+                    <span id="qa-unlock-icon">🔓</span>
+                    <span id="qa-unlock-label">QA Unlock All: OFF</span>
+                </button>
+                <button id="btn-reset-hub" type="button" class="game-btn bg-slate-100 hover:bg-rose-50 text-slate-700 hover:text-rose-900 border-2 border-slate-300 hover:border-rose-300 rounded-full px-3.5 py-1 text-xs sm:text-sm font-extrabold flex items-center gap-1 shadow-sm" title="Reset all progress and QA unlock state">
+                    <span>↺</span>
+                    <span>Reset Progress</span>
+                </button>
+            </div>
+        </div>
+
+        <div id="map-nodes" class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 relative z-10 w-full max-w-5xl px-3 sm:px-4 overflow-y-auto scroll-area flex-1 min-h-0 pb-36 sm:pb-16 pointer-events-auto"></div>
+    </div>
+
+    <!-- LEVEL PLAY SCREEN (Playbook Phase 6: pt-24 sm:pt-24 vertical clearance + max-w-[40%] sm:max-w-[50%] left bar) -->
+    <div id="screen-level" class="screen-container slide-out-right absolute inset-0 flex flex-col z-10 pt-24 sm:pt-24 pointer-events-none">
+
+        <!-- Top-Left Back + Progress Stack (Clears 5-control top-right bar cleanly at 320px) -->
+        <div class="absolute top-2 sm:top-4 left-2 sm:left-4 z-50 flex flex-col sm:flex-row items-start sm:items-center gap-1 sm:gap-3 pointer-events-auto max-w-[40%] sm:max-w-[50%]">
+            <button id="btn-back" type="button" class="game-btn bg-fuchsia-900 hover:bg-fuchsia-800 text-white rounded-full px-2.5 py-1 sm:px-4 sm:py-1.5 font-extrabold text-xs sm:text-base border-2 border-white whitespace-nowrap shadow-md">⬅️ Atlas</button>
+            <div id="level-progress" class="bg-white/95 rounded-full px-2 sm:px-3 py-0.5 sm:py-1 flex items-center gap-0.5 sm:gap-1 shadow-md border-2 border-emerald-200 min-h-[24px] sm:min-h-[36px] flex-wrap" aria-label="Module mastery indicators"></div>
+        </div>
+
+        <div class="relative flex-1 min-h-0 flex flex-col items-center justify-start px-3 pb-3 sm:px-6 sm:pb-6 overflow-y-auto scroll-area z-10 w-full pointer-events-auto" id="level-playarea">
+            <div class="flex flex-col items-center justify-center w-full relative shrink-0 max-w-4xl mx-auto">
+                <!-- Module & SOLO Metadata Pill -->
+                <div id="level-stage-badge" class="mb-1.5 inline-flex items-center gap-1.5 bg-emerald-50/95 text-emerald-950 text-[11px] sm:text-xs font-extrabold px-3.5 py-1 rounded-full border border-emerald-300 shadow-sm text-center"></div>
+                <div id="level-concept-title" class="mb-2.5 inline-flex items-center gap-1.5 bg-fuchsia-50/95 text-fuchsia-950 text-[11px] sm:text-xs font-bold px-3 py-0.5 rounded-full border border-fuchsia-200 text-center"></div>
+
+                <!-- Keyboard-Accessible Editorial Case Brief Card -->
+                <div id="instruction-box" tabindex="0" role="button" data-silent-click="true" aria-label="Read case brief aloud" class="case-brief-card bg-white/95 p-4 sm:p-6 rounded-3xl shadow-lg border-2 sm:border-4 border-teal-700 text-left sm:text-center w-full mb-5 sm:mb-6 transition-all duration-200 z-20 cursor-pointer focus:outline-none focus:ring-4 focus:ring-fuchsia-300" title="Tap or press Enter/Space to hear case brief">
+                    <p id="level-instruction" class="text-sm sm:text-xl lg:text-[22px] text-slate-800 leading-relaxed serif-heading"></p>
+                </div>
+
+                <!-- Companion Wildlife SVG & Case Emblem -->
+                <div class="flex items-center justify-center gap-4 sm:gap-6 mb-3 sm:mb-4">
+                    <div id="level-character" class="z-10 transform scale-90 sm:scale-100 origin-bottom filter drop-shadow-xl"></div>
+                    <div id="level-visual" class="bg-white/95 p-3 sm:p-4 rounded-2xl shadow-md border-2 sm:border-4 border-emerald-200 text-slate-800 text-center flex items-center justify-center min-w-[70px] min-h-[70px] sm:min-w-[92px] sm:min-h-[92px] transition-transform duration-200 animate-pulse-glow">
+                        <span id="level-visual-glyph" aria-hidden="true"></span>
+                    </div>
+                </div>
+
+                <!-- Dual-Coded Germane Feedback Banner (#field-clue-banner: Analytical Hint / Principle Synthesis + Self-Paced Advance) -->
+                <div id="field-clue-banner" aria-live="polite" class="hidden w-full max-w-3xl rounded-2xl border-2 px-4 py-3.5 sm:px-5 sm:py-4 mb-3 sm:mb-4 shadow-md text-left transition-all duration-200">
+                    <div class="flex items-start justify-between gap-3">
+                        <div class="flex-1 min-w-0">
+                            <div id="feedback-label" class="text-xs sm:text-sm font-extrabold uppercase tracking-wider mb-1"></div>
+                            <p id="feedback-text" class="text-xs sm:text-base font-semibold leading-relaxed"></p>
+                        </div>
+                        <button id="btn-listen-feedback" type="button" data-silent-click="true" class="game-btn bg-white hover:bg-teal-50 text-teal-900 border-2 border-teal-300 rounded-xl px-3 py-2 text-base sm:text-lg shadow-sm shrink-0" title="Listen to feedback / Stop narration" aria-label="Listen to feedback">🔊</button>
+                    </div>
+                    <div id="feedback-action-row" class="hidden mt-3 pt-2.5 border-t border-emerald-200/80 flex justify-end">
+                        <button id="btn-next-brief" type="button" class="game-btn bg-emerald-800 hover:bg-emerald-700 text-white font-extrabold text-sm sm:text-base px-5 py-2 rounded-full border-2 border-white shadow-md flex items-center gap-2">
+                            <span id="btn-next-brief-label">Next Case Brief</span>
+                            <span>➡️</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Interactive Mobile Scroll Cue -->
+                <button type="button" id="btn-scroll-hint" class="sm:hidden text-emerald-950 text-xs font-extrabold uppercase tracking-wider mb-2.5 flex items-center gap-1.5 bg-white/95 hover:bg-emerald-50 px-3.5 py-1.5 rounded-full border-2 border-emerald-300 shadow-sm active:scale-95 transition-transform">
+                    <span>↕️</span> Swipe down to evaluate all 3 positions
+                </button>
+            </div>
+
+            <div id="level-options" class="flex flex-col w-full max-w-3xl gap-3 sm:gap-3.5 shrink-0 px-1 sm:px-2"></div>
+
+            <!-- Playbook Phase 6: Explicit 45svh bottom scroll cushion -->
+            <div class="w-full h-[45svh] shrink-0 pointer-events-none"></div>
+        </div>
+
+        <div id="loading-overlay" class="absolute inset-0 bg-emerald-950/80 backdrop-blur-md z-[55] hidden flex-col items-center justify-center transition-opacity duration-200 opacity-0 pointer-events-none">
+            <div class="text-5xl sm:text-6xl animate-spin mb-4">🧭</div>
+            <h3 class="text-xl sm:text-2xl text-emerald-50 bg-emerald-900/95 px-7 py-3.5 rounded-full shadow-2xl border-2 border-fuchsia-300 serif-heading">Loading Next Case Brief...</h3>
+        </div>
+    </div>
+
+    <!-- MODULE SUCCESS MODAL (ARIA Dialog) -->
+    <div id="modal-success" role="dialog" aria-modal="true" aria-labelledby="success-title" class="absolute inset-0 bg-slate-900/60 flex items-center justify-center z-[70] hidden backdrop-blur-md pointer-events-auto p-3">
+        <div class="bg-white p-6 sm:p-9 rounded-3xl shadow-2xl border-4 border-emerald-600 text-center max-w-md w-full transform transition-transform scale-95" id="success-box">
+            <div class="text-6xl mb-3">🛂</div>
+            <h2 class="text-2xl sm:text-3xl text-emerald-900 pt-1.5 pb-0.5 mb-2.5 serif-heading" id="success-title">Ka pai! Module Complete</h2>
+            <p class="text-sm sm:text-lg font-medium text-slate-700 mb-6 leading-relaxed" id="success-msg">Dossier verified. You synthesised evidence-based principles across all five case briefs in this module.</p>
+            <button id="btn-next" type="button" class="game-btn bg-emerald-800 hover:bg-emerald-700 text-white font-extrabold text-base sm:text-xl py-3.5 px-7 rounded-full border-2 border-white w-full shadow-lg">Return to Atlas</button>
+        </div>
+    </div>
+
+    <!-- GRAND FINALE MODAL (ARIA Dialog Featuring Flagship Kererū) -->
+    <div id="modal-finale" role="dialog" aria-modal="true" aria-labelledby="finale-title" class="absolute inset-0 bg-slate-900/75 flex items-center justify-center z-[70] hidden backdrop-blur-md pointer-events-auto p-3">
+        <div class="bg-white p-6 sm:p-9 rounded-3xl shadow-2xl border-4 border-fuchsia-900 text-center max-w-lg w-full transform transition-transform scale-95 relative overflow-hidden" id="finale-box">
+            <div class="absolute inset-0 canopy-grid opacity-45 pointer-events-none"></div>
+            <div id="finale-kereru" class="flex justify-center mb-3 relative z-10 animate-float"></div>
+            <h2 id="finale-title" class="text-2xl sm:text-3xl text-transparent bg-clip-text bg-gradient-to-r from-emerald-800 via-teal-700 to-fuchsia-900 pt-1.5 pb-0.5 mb-2.5 relative z-10 serif-heading">Tino Pai Rawa Atu!</h2>
+            <p id="finale-msg" class="text-sm sm:text-lg font-medium text-slate-700 mb-6 relative z-10 leading-relaxed">You have completed Kererū's Advanced Global Connection Journey across all 50 senior secondary case briefs—demonstrating analytical fluency from geopolitical foundations to Extended Abstract global leadership.</p>
+            <button id="btn-restart" type="button" class="game-btn bg-emerald-800 hover:bg-emerald-700 text-white font-extrabold text-base sm:text-xl py-3.5 px-7 rounded-full border-2 border-white w-full shadow-xl relative z-10">Reset Progress &amp; Play Again</button>
+        </div>
+    </div>
+
+    <!-- EDUCATOR NOTES & SINGLE-VOICE AUDIO MODAL (ARIA Dialog) -->
+    <div id="modal-educator" role="dialog" aria-modal="true" aria-labelledby="educator-title" class="absolute inset-0 bg-slate-900/65 flex items-center justify-center z-[80] hidden backdrop-blur-md pointer-events-auto p-3 sm:p-6">
+        <div class="bg-white p-5 sm:p-8 rounded-3xl shadow-2xl border-4 border-emerald-700 max-w-3xl w-full transform transition-transform scale-95 max-h-[90vh] overflow-y-auto scroll-area" id="educator-box">
+            <h2 id="educator-title" class="text-2xl sm:text-3xl text-emerald-950 pt-1.5 pb-0.5 mb-4 text-center serif-heading">Educator Notes: CLT, Expertise Reversal &amp; SOLO Alignment</h2>
+
+            <!-- Single-Voice Selector + Live Active Voice Badge + Auto-Read Redundancy Toggle + Test Read-Aloud -->
+            <div class="bg-emerald-50/90 border-2 border-emerald-200 rounded-2xl p-4 sm:p-5 mb-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <h3 class="text-base sm:text-lg text-emerald-950 serif-heading">🔊 Pure English Equivalent Single-Voice Settings</h3>
+                    <span id="active-voice-badge" class="inline-flex items-center gap-1 bg-white text-emerald-900 border border-emerald-300 rounded-full px-3 py-0.5 text-xs font-extrabold">Detecting voice...</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-700 mb-3 font-medium leading-relaxed">Automatically ranks installed English voices (<code>en-NZ</code> &rarr; <code>en-AU</code> &rarr; <code>en-GB</code> &rarr; <code>en-IE/en-ZA</code> &rarr; <code>en-US</code>) favouring natural female voices. Authentic macron-verified Te Reo Māori kupu remain visible on screen while spoken audio translates every term—including <em>Kererū</em>—into smooth, grammatically clean English.</p>
+                <div class="flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-center mb-3">
+                    <select id="voice-select" aria-label="Select narration voice" class="flex-1 bg-white border-2 border-emerald-300 rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                        <option value="">Loading available voices...</option>
+                    </select>
+                    <button id="btn-test-voice" type="button" data-silent-click="true" class="game-btn bg-teal-700 hover:bg-teal-600 text-white font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl border-2 border-white shadow-sm whitespace-nowrap">▶ Test Read-Aloud</button>
+                </div>
+                <label class="inline-flex items-center gap-2.5 text-xs sm:text-sm font-semibold text-emerald-950 cursor-pointer select-none">
+                    <input id="toggle-autoread" type="checkbox" checked class="w-4 h-4 accent-emerald-700 rounded cursor-pointer">
+                    <span>Auto-read case briefs on load (uncheck to manage Kalyuga's Redundancy Effect for rapid silent readers)</span>
+                </label>
+            </div>
+
+            <div class="text-slate-800 space-y-4 mb-6 text-sm sm:text-base leading-relaxed">
+                <p><strong>Kererū's Advanced Global Connection Journey (Core 50)</strong> scales 50 geography, international relations, anthropology, and civic leadership concepts for <strong>senior secondary learners (Ages 15–18 / NZC Levels 6–8 / Years 11–13)</strong>, aligned with NCEA Levels 1–3 and Aotearoa New Zealand's staged transition toward the Year 11 Foundational Award (2028), NZCE (2029), and NZACE (2030).</p>
+
+                <ul class="list-disc pl-6 space-y-2.5">
+                    <li><strong>Managing High Element Interactivity &amp; Avoiding Expertise Reversal (Kalyuga et al., 2003):</strong> Oversimplified recall prompts create extraneous cognitive load for senior learners. Every 28–48 word case brief integrates 3–5 interacting variables, boundary conditions, or competing policy trade-offs.</li>
+                    <li><strong>Guidance Fading &amp; SOLO Progression (Renkl &amp; Atkinson, 2003; Biggs &amp; Collis, 1982):</strong> Modules 1–2 establish <em>Multistructural (Achieved)</em> fluency; Modules 3–8 develop <em>Relational (Merit)</em> multi-variable diagnosis; Modules 9–10 advance to <em>Extended Abstract (Excellence)</em> systemic governance and transfer.</li>
+                    <li><strong>Dual-Coded Germane Feedback &amp; Decoupled Audio:</strong> Fisher-Yates shuffled triads pair one defensible conclusion with two partially-true academic misconceptions. Incorrect selections deliver an <em>Analytical Hint</em>; mastery unlocks a self-paced <em>Principle Synthesis</em>. Ambient music (92 BPM, off by default) and tactile SFX (on by default) operate independently.</li>
+                </ul>
+
+                <div class="bg-fuchsia-50/70 border-2 border-fuchsia-200 rounded-2xl p-4 space-y-2">
+                    <h3 class="text-base sm:text-lg text-fuchsia-950 serif-heading">Peer-Reviewed Academic References</h3>
+                    <ol class="list-decimal pl-5 space-y-2 text-xs sm:text-sm text-slate-700 font-medium">
+                        <li>Sweller, J., van Merriënboer, J. J. G., &amp; Paas, F. (2019). Cognitive Architecture and Instructional Design: 20 Years Later. <em>Educational Psychology Review</em>, 31(2), 261–292. <a href="https://doi.org/10.1007/s10648-019-09465-5" target="_blank" rel="noopener noreferrer" class="text-emerald-800 underline break-all">https://doi.org/10.1007/s10648-019-09465-5</a></li>
+                        <li>Sweller, J., van Merriënboer, J. J. G., &amp; Paas, F. (1998). Cognitive Architecture and Instructional Design. <em>Educational Psychology Review</em>, 10(3), 251–296. <a href="https://doi.org/10.1023/A:1022193728205" target="_blank" rel="noopener noreferrer" class="text-emerald-800 underline break-all">https://doi.org/10.1023/A:1022193728205</a></li>
+                        <li>Sweller, J. (1988). Cognitive Load During Problem Solving: Effects on Learning. <em>Cognitive Science</em>, 12(2), 257–285. <a href="https://doi.org/10.1207/s15516709cog1202_4" target="_blank" rel="noopener noreferrer" class="text-emerald-800 underline break-all">https://doi.org/10.1207/s15516709cog1202_4</a></li>
+                        <li>Kalyuga, S., Ayres, P., Chandler, P., &amp; Sweller, J. (2003). The Expertise Reversal Effect. <em>Educational Psychologist</em>, 38(1), 23–31. <a href="https://doi.org/10.1207/S15326985EP3801_4" target="_blank" rel="noopener noreferrer" class="text-emerald-800 underline break-all">https://doi.org/10.1207/S15326985EP3801_4</a></li>
+                        <li>Renkl, A., &amp; Atkinson, R. K. (2003). Structuring the Transition From Example Study to Problem Solving in Cognitive Skill Acquisition: A Cognitive Load Perspective. <em>Educational Psychologist</em>, 38(1), 15–22. <a href="https://doi.org/10.1207/S15326985EP3801_3" target="_blank" rel="noopener noreferrer" class="text-emerald-800 underline break-all">https://doi.org/10.1207/S15326985EP3801_3</a></li>
+                        <li>Biggs, J. B., &amp; Collis, K. F. (1982). <em>Evaluating the Quality of Learning: The SOLO Taxonomy (Structure of the Observed Learning Outcome)</em>. Academic Press.</li>
+                    </ol>
+                </div>
+            </div>
+
+            <button id="btn-close-educator" type="button" data-silent-click="true" class="game-btn bg-emerald-800 hover:bg-emerald-700 text-white font-extrabold text-base sm:text-lg py-3 px-7 rounded-full border-2 border-white w-full text-center shadow-lg">Close Educator Notes</button>
+        </div>
+    </div>
+
+    <script>
+        /* =========================================================================
+         * 1. STATE LIFECYCLE, TRACKED TIMER HYGIENE & SENIOR SPEECH PACING
+         * ========================================================================= */
+        const GameState = {
+            unlockedLevel: 1,
+            savedProgressLevel: 1,
+            completedLevels: new Set(),
+            masteredConcepts: new Set(),
+            qaUnlockedAll: false,
+            autoReadQuestions: true,
+            currentLevelObj: null,
+            currentScreen: 'hub',
+            currentQuestionIndex: 0,
+            hasMasteredCurrentQuestion: false,
+            hasAdvancedCurrentQuestion: false,
+            isTransitioning: false,
+            lastFeedbackText: ''
+        };
+
+        let levelTransitionTimer = null;
+        let loadingFadeTimer = null;
+        const pendingTimers = new Set();
+
+        function scheduleSafeTimer(callback, delayMs) {
+            const id = window.setTimeout(() => {
+                pendingTimers.delete(id);
+                callback();
+            }, delayMs);
+            pendingTimers.add(id);
+            return id;
+        }
+
+        function clearTransitionTimers() {
+            if (levelTransitionTimer !== null) {
+                window.clearTimeout(levelTransitionTimer);
+                levelTransitionTimer = null;
+            }
+            if (loadingFadeTimer !== null) {
+                window.clearTimeout(loadingFadeTimer);
+                loadingFadeTimer = null;
+            }
+        }
+
+        function clearPendingTimers() {
+            clearTransitionTimers();
+            pendingTimers.forEach((id) => window.clearTimeout(id));
+            pendingTimers.clear();
+        }
+
+        // Kererū Playbook Rule 4: Crisp Senior Secondary Speech Cadence (1.04x / 0.92x / 1.18x)
+        const SpeechPacing = {
+            modes: [
+                { rate: 1.04, pauseMs: 220, label: 'Normal', shortLabel: '1x',  icon: '🗣️', title: 'Voice Speed: Senior Normal (1.04x)' },
+                { rate: 0.92, pauseMs: 320, label: 'Steady', shortLabel: '.9x', icon: '🐢', title: 'Voice Speed: Steady Technical (0.92x)' },
+                { rate: 1.18, pauseMs: 170, label: 'Brisk',  shortLabel: '1.2', icon: '⚡', title: 'Voice Speed: Brisk Review (1.18x)' }
+            ],
+            currentIndex: 0,
+            get current() { return this.modes[this.currentIndex]; },
+            cycle() {
+                this.currentIndex = (this.currentIndex + 1) % this.modes.length;
+                return this.current;
+            }
+        };
+
+        /* =========================================================================
+         * 2. DECOUPLED & HARDENED TONE.JS AUDIO ENGINE (92 BPM AMBIENT + SFX)
+         * ========================================================================= */
+        const SoundManager = {
+            isMusicPlaying: false,
+            isSfxEnabled: true,
+            initialized: false,
+            bgMusic: null,
+            bgParts: [],
+            uiSynth: null,
+            fxSynth: null,
+            errorSynth: null,
+
+            async ensureAudioReady() {
+                if (this.initialized || typeof Tone === 'undefined') return this.initialized;
+                try {
+                    if (Tone.context && Tone.context.state !== 'running') {
+                        await Tone.start();
+                    }
+                    this.uiSynth = new Tone.Synth({
+                        oscillator: { type: 'sine' },
+                        envelope: { attack: 0.01, decay: 0.07, sustain: 0, release: 0.07 }
+                    }).toDestination();
+                    this.uiSynth.volume.value = -15;
+
+                    this.fxSynth = new Tone.PolySynth(Tone.Synth, {
+                        oscillator: { type: 'triangle' },
+                        envelope: { attack: 0.04, decay: 0.25, sustain: 0.18, release: 0.85 }
+                    }).toDestination();
+                    this.fxSynth.volume.value = -12;
+
+                    this.errorSynth = new Tone.MembraneSynth({
+                        pitchDecay: 0.05, octaves: 2,
+                        oscillator: { type: 'sine' },
+                        envelope: { attack: 0.01, decay: 0.22, sustain: 0, release: 0.18 }
+                    }).toDestination();
+                    this.errorSynth.volume.value = -12;
+
+                    this.bgMusic = new Tone.Synth({
+                        oscillator: { type: 'triangle' },
+                        envelope: { attack: 0.24, decay: 0.36, sustain: 0.2, release: 1.1 }
+                    }).toDestination();
+                    this.bgMusic.volume.value = -27;
+
+                    const melodies = [
+                        [
+                            { time: '0:0:0', note: 'D4', dur: '4n' },
+                            { time: '0:1:0', note: 'F#4', dur: '4n' },
+                            { time: '0:2:0', note: 'A4', dur: '2n' }
+                        ],
+                        [
+                            { time: '0:0:0', note: 'G4', dur: '4n' },
+                            { time: '0:1:0', note: 'B4', dur: '4n' },
+                            { time: '0:2:0', note: 'A4', dur: '2n' }
+                        ]
+                    ];
+
+                    this.bgParts = melodies.map((mel) => {
+                        const part = new Tone.Part((time, value) => {
+                            try {
+                                if (this.bgMusic) this.bgMusic.triggerAttackRelease(value.note, value.dur, time);
+                            } catch (e) { /* Ignore scheduling hiccups */ }
+                        }, mel);
+                        part.loop = true;
+                        part.loopEnd = '1m';
+                        return part;
+                    });
+
+                    Tone.Transport.loop = true;
+                    Tone.Transport.loopEnd = '8m';
+                    this.bgParts[0].start('0m').stop('4m');
+                    this.bgParts[1].start('4m').stop('8m');
+                    Tone.Transport.bpm.value = 92; // Kererū Playbook Rule 5: Calm 92 BPM
+                    this.initialized = true;
+                    return true;
+                } catch (err) {
+                    console.warn('Tone.js initialization bypassed:', err);
+                    return false;
+                }
+            },
+
+            async playClick() {
+                if (!this.isSfxEnabled) return;
+                try {
+                    const ok = await this.ensureAudioReady();
+                    if (ok && this.uiSynth && Tone.context.state === 'running') {
+                        this.uiSynth.triggerAttackRelease('A5', '32n');
+                    }
+                } catch (e) { /* Fail silently */ }
+            },
+
+            async playSuccess() {
+                if (!this.isSfxEnabled) return;
+                try {
+                    const ok = await this.ensureAudioReady();
+                    if (ok && this.fxSynth && Tone.context.state === 'running') {
+                        this.fxSynth.triggerAttackRelease(['D4', 'F#4', 'A4', 'D5'], '8n', Tone.now());
+                    }
+                } catch (e) { /* Fail silently */ }
+            },
+
+            async playError() {
+                if (!this.isSfxEnabled) return;
+                try {
+                    const ok = await this.ensureAudioReady();
+                    if (ok && this.errorSynth && Tone.context.state === 'running') {
+                        this.errorSynth.triggerAttackRelease('C2', '8n');
+                    }
+                } catch (e) { /* Fail silently */ }
+            },
+
+            toggleSfx() {
+                this.isSfxEnabled = !this.isSfxEnabled;
+                const btn = document.getElementById('btn-sfx');
+                if (!btn) return;
+                btn.setAttribute('aria-pressed', String(this.isSfxEnabled));
+                if (this.isSfxEnabled) {
+                    btn.textContent = '🔔';
+                    btn.title = 'Toggle Sound Effects (Currently On)';
+                    btn.classList.remove('bg-slate-500', 'hover:bg-slate-400');
+                    btn.classList.add('bg-teal-700', 'hover:bg-teal-600', 'ring-2', 'ring-fuchsia-300');
+                    this.playClick();
+                } else {
+                    btn.textContent = '🔕';
+                    btn.title = 'Toggle Sound Effects (Currently Off)';
+                    btn.classList.remove('bg-teal-700', 'hover:bg-teal-600', 'ring-2', 'ring-fuchsia-300');
+                    btn.classList.add('bg-slate-500', 'hover:bg-slate-400');
+                }
+            },
+
+            async toggleMusic() {
+                try {
+                    if (typeof Tone === 'undefined') return;
+                    const ok = await this.ensureAudioReady();
+                    if (!ok) return;
+                    const btn = document.getElementById('btn-music');
+                    if (this.isMusicPlaying) {
+                        Tone.Transport.pause();
+                        this.isMusicPlaying = false;
+                        if (btn) {
+                            btn.setAttribute('aria-pressed', 'false');
+                            btn.title = 'Toggle Ambient Music (Currently Off)';
+                            btn.classList.replace('bg-emerald-950', 'bg-emerald-800');
+                            btn.classList.remove('ring-2', 'ring-fuchsia-300');
+                        }
+                    } else {
+                        if (Tone.context.state !== 'running') await Tone.start();
+                        Tone.Transport.start();
+                        this.isMusicPlaying = true;
+                        if (btn) {
+                            btn.setAttribute('aria-pressed', 'true');
+                            btn.title = 'Toggle Ambient Music (Currently On)';
+                            btn.classList.replace('bg-emerald-800', 'bg-emerald-950');
+                            btn.classList.add('ring-2', 'ring-fuchsia-300');
+                        }
+                    }
+                } catch (err) {
+                    console.warn('Unable to toggle Tone.js music:', err);
+                }
+            }
+        };
+
+        /* =========================================================================
+         * 3. PURE ENGLISH EQUIVALENT SINGLE-VOICE SPEECH ENGINE (ZERO EXCEPTIONS)
+         * ========================================================================= */
+        const SpeechEngine = {
+            availableEnglishVoices: [],
+            currentVoice: null,
+            userSelectedVoiceURI: null,
+            activeUtterance: null,
+            speechTimeout: null,
+            currentSession: 0,
+            isSpeaking: false,
+            activeSourceKey: null,
+            activeHighlightEl: null,
+
+            // Kererū Playbook Rule 4 & QA Phase 3: 100% Pure English Equivalents (longest-key-first, collision-free)
+            englishSpokenMap: [
+                ['Te Awa Tupua—the Whanganui River', 'the Whanganui River as a living ancestral legal entity'],
+                ['peer tuakana-teina mentoring', 'older-and-younger peer mentoring'],
+                ['regional Te Tiriti obligations', 'regional Treaty of Waitangi obligations'],
+                ['Te Tiriti o Waitangi', 'the Treaty of Waitangi'],
+                ['Aotearoa New Zealand', 'New Zealand'],
+                ['Te Moana-nui-a-Kiwa', 'the Pacific Ocean'],
+                ['Tangata Whenua status', 'indigenous status'],
+                ['Te Whanganui-a-Tara', 'Wellington'],
+                ['Tino rangatiratanga', 'self-determination'],
+                ['community kai night', 'community shared meal night'],
+                ['Tino Pai Rawa Atu', 'Outstanding work'],
+                ['ancestral Pūrākau', 'ancestral oral narratives'],
+                ['Kiwi and Kākāpō', 'the kiwi and the native night parrot'],
+                ['formal Pōwhiri', 'formal welcome ceremony'],
+                ['the maramataka', 'the traditional lunar ecological calendar'],
+                ['Te Papa museum', 'the national museum of New Zealand'],
+                ['Tangata Whenua', 'the indigenous people of the land'],
+                ['Whanaungatanga', 'kinship and belonging'],
+                ['Kaitiakitanga', 'intergenerational guardianship'],
+                ['Manaakitanga', 'reciprocal hospitality and care'],
+                ['Te Awa Tupua', 'the living ancestral river legal entity'],
+                ['Te Reo Māori', 'Maori language'],
+                ['tuakana-teina', 'older-to-younger peer'],
+                ['Kāwanatanga', 'governance'],
+                ['Join Kererū', 'Join the New Zealand wood pigeon'],
+                ['formal tapu', 'ceremonial restriction'],
+                ['Pīwakawaka', 'New Zealand fantail'],
+                ['Papatūānuku', 'Earth Mother'],
+                ['Maramataka', 'traditional lunar ecological calendars'],
+                ['marae ātea', 'ceremonial courtyard'],
+                ['shared kai', 'shared meal'],
+                ['Whakapapa', 'genealogical lineage'],
+                ['Kapa haka', 'Maori performing arts'],
+                ['Kererū\'s', 'the New Zealand wood pigeon\'s'],
+                ['Kererū’s', 'the New Zealand wood pigeon’s'],
+                ['the Hongi', 'the ceremonial nose-press greeting'],
+                ['Te Tiriti', 'the Treaty of Waitangi'],
+                ['Te Papa\'s', 'the national museum of New Zealand\'s'],
+                ['Te Papa’s', 'the national museum of New Zealand’s'],
+                ['Aotearoa', 'New Zealand'],
+                ['Tino pai', 'Excellent work'],
+                ['Kaitiaki', 'guardian'],
+                ['Matariki', 'the Maori New Year festival'],
+                ['harakeke', 'New Zealand flax'],
+                ['over kai', 'over a shared meal'],
+                ['Pōwhiri', 'traditional welcome ceremony'],
+                ['Pūrākau', 'traditional oral narratives'],
+                ['Tikanga', 'cultural protocol'],
+                ['Taniwha', 'waterway guardian'],
+                ['Karanga', 'ceremonial calls'],
+                ['Te Papa', 'the national museum of New Zealand'],
+                ['Kia ora', 'Hello'],
+                ['Kererū', 'New Zealand wood pigeon'],
+                ['Kākāpō', 'native night parrot'],
+                ['Takahē', 'native flightless rail'],
+                ['Kekeno', 'New Zealand fur seal'],
+                ['Whānau', 'families'],
+                ['Whenua', 'land'],
+                ['Kūmara', 'sweet potato'],
+                ['Waiata', 'choral songs'],
+                ['Taonga', 'cultural treasures'],
+                ['Ka pai', 'Well done'],
+                ['Hongi', 'ceremonial nose-press greeting'],
+                ['Marae', 'community meeting ground'],
+                ['Māori', 'Maori'],
+                ['Kura', 'school'],
+                ['Kupu', 'terms'],
+                ['Waka', 'voyaging canoe'],
+                ['Rōpū', 'group'],
+                ['Ruru', 'morepork owl'],
+                ['Whio', 'blue duck'],
+                ['Mana', 'dignity and authority'],
+                ['Tapu', 'sacred restriction'],
+                ['Tūī', 'tui songbird'],
+                ['Iwi', 'tribal'],
+                ['Kai', 'food']
+            ].sort((a, b) => b[0].length - a[0].length),
+
+            // Kererū Playbook Rule 4: scoreVoiceForAotearoa() with en-IE/en-ZA tier & explicit male penalty (-35)
+            scoreVoiceForAotearoa(voice) {
+                const lang = (voice.lang || '').replace('_', '-').toLowerCase();
+                const name = (voice.name || '').toLowerCase();
+                let score = 0;
+
+                if (lang.startsWith('en-nz')) score += 100;
+                else if (lang.startsWith('en-au')) score += 80;
+                else if (lang.startsWith('en-gb')) score += 65;
+                else if (lang.startsWith('en-ie') || lang.startsWith('en-za')) score += 50;
+                else if (lang.startsWith('en-us')) score += 30;
+                else if (lang.startsWith('en')) score += 15;
+
+                const preferredFemaleNames = [
+                    'molly', 'aria', 'natasha', 'sonia', 'libby',
+                    'karen', 'catherine', 'hazel', 'samantha',
+                    'victoria', 'fiona', 'serena', 'moira', 'tessa',
+                    'claire', 'kate', 'emily', 'ava', 'zoe'
+                ];
+                if (preferredFemaleNames.some((n) => name.includes(n))) score += 35;
+
+                if (name.includes('female') || name.includes('natural') || name.includes('neural') || name.includes('online')) {
+                    score += 20;
+                }
+
+                const explicitMaleSignals = [
+                    ' male', '(male)', 'david', 'mark', 'george', 'daniel',
+                    'james', 'ryan', 'mitchell', 'william', 'alex', 'arthur',
+                    'guy', 'christopher', 'eric', 'stephen', 'roger', 'oliver',
+                    'thomas', 'liam', 'aaron', 'fred'
+                ];
+                if (explicitMaleSignals.some((m) => name.includes(m))) {
+                    score -= 35;
+                }
+
+                return score;
+            },
+
+            updateActiveVoiceBadge() {
+                const badge = document.getElementById('active-voice-badge');
+                if (!badge) return;
+                if (!this.currentVoice) {
+                    badge.textContent = 'Default Browser English Voice';
+                    return;
+                }
+                const shortName = this.currentVoice.name.replace(/Microsoft |Google |Online \(Natural\) /gi, '').trim();
+                badge.textContent = `${shortName} (${this.currentVoice.lang})`;
+            },
+
+            populateVoiceSelector() {
+                const select = document.getElementById('voice-select');
+                if (!select) return;
+                select.replaceChildren();
+
+                if (!this.availableEnglishVoices.length) {
+                    const opt = document.createElement('option');
+                    opt.value = '';
+                    opt.textContent = 'Default browser English voice';
+                    select.appendChild(opt);
+                    this.updateActiveVoiceBadge();
+                    return;
+                }
+
+                this.availableEnglishVoices.forEach((v) => {
+                    const opt = document.createElement('option');
+                    opt.value = v.voiceURI;
+                    opt.textContent = `${v.name} (${v.lang})`;
+                    if (this.currentVoice && v.voiceURI === this.currentVoice.voiceURI) {
+                        opt.selected = true;
+                    }
+                    select.appendChild(opt);
+                });
+                this.updateActiveVoiceBadge();
+            },
+
+            loadVoices() {
+                if (!('speechSynthesis' in window)) return;
+                try {
+                    const allVoices = window.speechSynthesis.getVoices();
+                    if (!allVoices.length) return;
+
+                    this.availableEnglishVoices = allVoices
+                        .filter((v) => (v.lang || '').toLowerCase().startsWith('en'))
+                        .sort((a, b) => this.scoreVoiceForAotearoa(b) - this.scoreVoiceForAotearoa(a));
+
+                    if (this.userSelectedVoiceURI) {
+                        const manual = this.availableEnglishVoices.find((v) => v.voiceURI === this.userSelectedVoiceURI);
+                        this.currentVoice = manual || this.availableEnglishVoices[0] || allVoices[0];
+                    } else {
+                        this.currentVoice = this.availableEnglishVoices[0] || allVoices[0];
+                    }
+                    this.populateVoiceSelector();
+                } catch (e) { /* Ignore voice loading errors */ }
+            },
+
+            sanitizeForSpeech(text) {
+                if (!text) return '';
+                let safe = String(text);
+
+                // 1. Longest-key-first Pure English Equivalent substitution (Zero Te Reo TTS exceptions)
+                for (const [kupu, englishEquiv] of this.englishSpokenMap) {
+                    const escaped = kupu.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                    const pattern = new RegExp(`(?<![\\p{L}\\p{N}])(${escaped})(?![\\p{L}\\p{N}])`, 'giu');
+                    safe = safe.replace(pattern, englishEquiv);
+                }
+
+                // 2. Unicode-aware parenthetical acronym deduplication (e.g., "Coordinated Universal Time (UTC)" -> "Coordinated Universal Time")
+                safe = safe.replace(/(?<=[\p{L}\s-]{3,})\s*\([A-Z]{2,7}(?:-[A-Z]{1,4})?(?:\s*L?\d[–-]\d)?\)/gu, '');
+
+                // 3. Senior Secondary Technical, Geographic, Numeric Range & Curriculum Notation Expansions
+                safe = safe.replace(/\bNZC\s+(?:Levels?|L)\s*6[–-]8\b/gi, 'New Zealand Curriculum Levels 6 to 8');
+                safe = safe.replace(/\bNCEA\s+(?:Levels?|L)\s*1[–-]3\b/gi, 'N C E A Levels 1 to 3');
+                safe = safe.replace(/\bSOLO\b/g, 'Solo');
+                safe = safe.replace(/\bCLT\b/g, 'Cognitive Load Theory');
+                safe = safe.replace(/\bUNCLOS\b/g, 'the United Nations Convention on the Law of the Sea');
+                safe = safe.replace(/\bUTC\b/g, 'Coordinated Universal Time');
+                safe = safe.replace(/\bGPS\b/g, 'G P S');
+                safe = safe.replace(/\bGIS\b/g, 'G I S');
+                safe = safe.replace(/\bISS\b/g, 'International Space Station');
+                safe = safe.replace(/\bSAF\b/g, 'sustainable aviation fuel');
+                safe = safe.replace(/\bGHG\b/g, 'greenhouse gas');
+                safe = safe.replace(/\bGDP\b/g, 'G D P');
+                safe = safe.replace(/\bNGO\b/g, 'non-governmental organisation');
+                safe = safe.replace(/\b3D\b/g, 'three D');
+                safe = safe.replace(/\b2D\b/g, 'two D');
+                safe = safe.replace(/(\d+(?:\.\d+)?)\s*°\s*C\b/g, '$1 degrees Celsius');
+                safe = safe.replace(/(\d+(?:\.\d+)?)\s*°/g, '$1 degrees');
+                safe = safe.replace(/(\d+(?:,\d+)*(?:\.\d+)?)\s*%/g, '$1 percent');
+                safe = safe.replace(/\bover\s+(\d+(?:,\d+)*(?:\.\d+)?)\+/gi, 'over $1');
+                safe = safe.replace(/(\d+(?:,\d+)*(?:\.\d+)?)\+/g, '$1 or more');
+                safe = safe.replace(/(\d+(?:\.\d+)?)\s*–\s*(\d+(?:\.\d+)?)/g, '$1 to $2');
+                safe = safe.replace(/(\d+(?:,\d+)*(?:\.\d+)?)\s*km\b/gi, '$1 kilometres');
+                safe = safe.replace(/≤/g, 'less than or equal to ');
+                safe = safe.replace(/~/g, 'approximately ');
+
+                // 4. Smooth punctuation normalisation
+                safe = safe.replace(/\s*[—–]\s*/g, ', ');
+                safe = safe.replace(/"/g, '');
+                safe = safe.replace(/(?<![\p{L}\p{N}])'([^']+)'(?![\p{L}\p{N}])/gu, '$1');
+                safe = safe.replace(/•/g, ', ');
+
+                // 5. Phonetic-aware a/an, duplicate-word & duplicate-the cleanup
+                safe = safe.replace(/\b(the)\s+the\b/gi, '$1');
+                safe = safe.replace(/\b(?:a|an)\s+the\b/gi, 'the');
+                safe = safe.replace(/\ba\s+(?=(?!(?:uni|use|usu|one|eu|ut|ur|u-))[aeiou])/gi, 'an ');
+                safe = safe.replace(/\ban\s+(?=(?!(?:hour|honest|heir|honour))[bcdfghjklmnpqrstvwxyz])/gi, 'a ');
+                safe = safe.replace(/\b(\w+)\s+\1\b/gi, '$1');
+                safe = safe.replace(/\s{2,}/g, ' ');
+
+                return safe.trim();
+            },
+
+            clearHighlight() {
+                if (this.activeHighlightEl) {
+                    this.activeHighlightEl.classList.remove('tts-active');
+                    this.activeHighlightEl = null;
+                }
+            },
+
+            stop() {
+                this.currentSession++;
+                if (this.speechTimeout) {
+                    window.clearTimeout(this.speechTimeout);
+                    this.speechTimeout = null;
+                }
+                if ('speechSynthesis' in window) {
+                    try { window.speechSynthesis.cancel(); } catch (e) { /* Ignore */ }
+                }
+                this.clearHighlight();
+                this.activeUtterance = null;
+                this.isSpeaking = false;
+                this.activeSourceKey = null;
+            },
+
+            toggleSpeak(text, highlightEl = null, sourceKey = null) {
+                if (this.isSpeaking && sourceKey && this.activeSourceKey === sourceKey) {
+                    this.stop();
+                    return;
+                }
+                this.speak(text, highlightEl, sourceKey);
+            },
+
+            speak(text, highlightEl = null, sourceKey = null) {
+                if (!('speechSynthesis' in window) || !text) return;
+
+                this.stop();
+                const sessionId = this.currentSession;
+                this.activeSourceKey = sourceKey;
+
+                this.speechTimeout = window.setTimeout(() => {
+                    if (sessionId !== this.currentSession) return;
+                    if (!this.currentVoice) this.loadVoices();
+
+                    try {
+                        if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+                    } catch (e) { /* Ignore */ }
+
+                    const cleanText = this.sanitizeForSpeech(text);
+                    const rawChunks = cleanText.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [cleanText];
+                    const chunks = rawChunks.map((c) => c.trim()).filter(Boolean);
+                    const pacing = SpeechPacing.current;
+
+                    const finishAll = () => {
+                        if (sessionId !== this.currentSession) return;
+                        this.clearHighlight();
+                        this.activeUtterance = null;
+                        this.isSpeaking = false;
+                        this.activeSourceKey = null;
+                    };
+
+                    let chunkIndex = 0;
+                    this.isSpeaking = true;
+
+                    if (highlightEl) {
+                        this.clearHighlight();
+                        this.activeHighlightEl = highlightEl;
+                        this.activeHighlightEl.classList.add('tts-active');
+                    }
+
+                    const speakNextChunk = () => {
+                        if (sessionId !== this.currentSession) return;
+                        if (chunkIndex >= chunks.length) {
+                            finishAll();
+                            return;
+                        }
+
+                        try {
+                            const utterance = new SpeechSynthesisUtterance(chunks[chunkIndex]);
+                            this.activeUtterance = utterance;
+                            if (this.currentVoice) utterance.voice = this.currentVoice;
+                            utterance.rate = pacing.rate;
+                            utterance.pitch = 1.0;
+
+                            utterance.onend = () => {
+                                if (sessionId !== this.currentSession) return;
+                                chunkIndex++;
+                                if (chunkIndex < chunks.length) {
+                                    this.speechTimeout = window.setTimeout(speakNextChunk, pacing.pauseMs);
+                                } else {
+                                    finishAll();
+                                }
+                            };
+
+                            utterance.onerror = () => {
+                                if (sessionId !== this.currentSession) return;
+                                finishAll();
+                            };
+
+                            window.speechSynthesis.speak(utterance);
+                        } catch (err) {
+                            finishAll();
+                        }
+                    };
+
+                    speakNextChunk();
+                }, 40);
+            }
+        };
+
+        if ('speechSynthesis' in window) {
+            try {
+                window.speechSynthesis.onvoiceschanged = () => SpeechEngine.loadVoices();
+                SpeechEngine.loadVoices();
+            } catch (e) { /* Ignore */ }
+        }
+
+        /* =========================================================================
+         * 4. CORE 50 SENIOR SECONDARY CURRICULUM (AGES 15-18 / NZC L6-8 / SOLO)
+         *    - Sequential conceptId (1..50) + conceptTitle metadata
+         *    - 28-48 word multi-variable case briefs (3-5 interacting variables)
+         *    - 2 sophisticated, partially-true distractors per question (<=15% spread)
+         *    - Analytical Hint (hint) + Collegial Principle Synthesis (successMsg)
+         * ========================================================================= */
+        const levelsData = [
+            {
+                id: 1,
+                stage: 'Module 1 • SOLO Multistructural (Achieved)',
+                title: '1. Geopolitics & Cartography',
+                icon: '🌍',
+                subject: 'Projections, Sovereignty, Geodesy & Diurnal Systems',
+                characterId: 'svg-kereru',
+                questions: [
+                    {
+                        conceptId: 1,
+                        conceptTitle: 'Cartographic Projection & Policy Bias',
+                        instruction: 'A policy agency maps global deforestation rates on a Mercator projection instead of an equal-area projection. Comparing Canada and the Democratic Republic of the Congo, why does this cartographic choice risk skewing international funding decisions?',
+                        visualGlyph: '🗺️',
+                        options: [
+                            'Conformal cylindrical projections preserve local angles yet inflate high-latitude land area.',
+                            'Mercator charts invert north-south compass bearings whenever plotted beyond thirty degrees.',
+                            'Equal-area maps remove all coastline shape distortion while keeping every ocean route straight.'
+                        ],
+                        correctAnswer: 'Conformal cylindrical projections preserve local angles yet inflate high-latitude land area.',
+                        hint: 'Consider the geometric trade-off between conformal navigation charts and equal-area spatial comparisons near the poles.',
+                        successMsg: 'Correct. Mercator preserves local compass angles for marine navigation, but stretching high-latitude territories visually exaggerates boreal forests relative to equatorial basins, distorting area-based policy judgements.'
+                    },
+                    {
+                        conceptId: 2,
+                        conceptTitle: 'Westphalian Sovereignty & Territorial Jurisdiction',
+                        instruction: 'When drafting a bilateral extradition and fisheries agreement, legal advisors distinguish a sovereign state from a semi-autonomous province or megacity with a larger economy. Which institutional combination defines state sovereignty under international law?',
+                        visualGlyph: '🏛️',
+                        options: [
+                            'Defined territory, permanent population, independent government, and treaty-making capacity.',
+                            'Absolute economic self-sufficiency, cultural uniformity, and uncontested maritime boundaries.',
+                            'Formal membership in regional trade blocs paired with a single official national language.'
+                        ],
+                        correctAnswer: 'Defined territory, permanent population, independent government, and treaty-making capacity.',
+                        hint: 'Think of the Montevideo criteria: economic size and linguistic uniformity vary widely, so what grants legal authority to enter treaties?',
+                        successMsg: 'Well reasoned. Under international law, sovereignty rests on territorial jurisdiction, a permanent population, effective domestic governance, and diplomatic recognition—independent of GDP scale or cultural homogeneity.'
+                    },
+                    {
+                        conceptId: 3,
+                        conceptTitle: 'Geodetic Coordinates & Maritime Search Precision',
+                        instruction: 'A distress beacon in Te Moana-nui-a-Kiwa transmits 41.28° South, 174.77° East while drift models adjust for windage. Why must rescue coordinators pair angular latitude and longitude values with a shared geodetic datum?',
+                        visualGlyph: '🧭',
+                        options: [
+                            'Earth is an oblate spheroid, so mismatched reference datums shift plotted coordinates by metres.',
+                            'Latitude lines converge sharply toward the poles, making east-west spacing identical everywhere.',
+                            'Ocean swells physically bend satellite coordinate grids unless ships recalibrate near landfalls.'
+                        ],
+                        correctAnswer: 'Earth is an oblate spheroid, so mismatched reference datums shift plotted coordinates by metres.',
+                        hint: 'Earth is not a perfect sphere; check what happens when two navigation charts reference slightly different mathematical models of Earth’s shape.',
+                        successMsg: 'Precisely. Because Earth bulges slightly at the Equator, a unified geodetic datum ensures latitude and longitude angular intersections resolve to the same physical ocean point across all vessels.'
+                    },
+                    {
+                        conceptId: 4,
+                        conceptTitle: 'Oceanic Isolation vs. Maritime Corridors',
+                        instruction: 'Biogeographers highlight that Aotearoa’s deep-ocean isolation produced flightless endemic birds like Kiwi and Kākāpō, whereas historians describe Te Moana-nui-a-Kiwa as an ancestral highway. How do both findings hold simultaneously without contradiction?',
+                        visualGlyph: '🌊',
+                        options: [
+                            'Open ocean barred terrestrial fauna yet enabled deliberate wayfinding and maritime trade routes.',
+                            'Ancient land bridges carried land mammals until rising tides isolated islands two centuries ago.',
+                            'Pacific ocean currents flow strictly eastward, restricting settlement to accidental coastal drifts.'
+                        ],
+                        correctAnswer: 'Open ocean barred terrestrial fauna yet enabled deliberate wayfinding and maritime trade routes.',
+                        hint: 'Separate biological dispersal limits for non-swimming land mammals from human navigational technology using double-hulled waka.',
+                        successMsg: 'Sound synthesis. Deep water acts as a strong biological filter against terrestrial mammals, yet Polynesian wayfinders mastered star compasses, swell refraction, and waka engineering to connect distant archipelagos.'
+                    },
+                    {
+                        conceptId: 5,
+                        conceptTitle: 'Axial Rotation & Synchronised Global Operations',
+                        instruction: 'A Te Whanganui-a-Tara engineering firm collaborates live with partners in Madrid and Singapore on a tight deadline. Because axial rotation shifts solar illumination continuously westward, which operational constraint directly governs their workflow?',
+                        visualGlyph: '🌙',
+                        options: [
+                            'Only half the planet receives daylight simultaneously, forcing staggered asynchronous handovers.',
+                            'Orbital speed varies seasonally across hemispheres, causing Madrid clocks to drift out of sync.',
+                            'High-latitude cities rotate faster than equatorial hubs, shortening their daily work windows.'
+                        ],
+                        correctAnswer: 'Only half the planet receives daylight simultaneously, forcing staggered asynchronous handovers.',
+                        hint: 'Distinguish Earth’s steady 24-hour diurnal rotation—and its split of daylight and darkness—from orbital speed or seasonal tilt.',
+                        successMsg: 'Correct. Continuous axial rotation creates opposing diurnal cycles across antipodal cities, meaning distributed international teams rely on structured asynchronous handovers rather than expecting simultaneous working hours.'
+                    }
+                ]
+            },
+            {
+                id: 2,
+                stage: 'Module 2 • SOLO Multistructural (Achieved)',
+                title: '2. Anthropology & Interdependence',
+                icon: '🤝',
+                subject: 'Cultural Universals, Deep Culture, Diversity & Risk',
+                characterId: 'svg-kekeno',
+                questions: [
+                    {
+                        conceptId: 6,
+                        conceptTitle: 'Cultural Universals vs. Local Expression',
+                        instruction: 'Comparative sociologists reviewing ethnographies from Aotearoa, Peru, and Kenya observe kinship rituals, music, and conflict-mediation norms in every society, despite starkly different laws and economies. What analytical distinction explains this recurring pattern?',
+                        visualGlyph: '🌐',
+                        options: [
+                            'Underlying human social functions are universal, while their symbolic expressions remain local.',
+                            'Global broadcast media synchronised identical ceremonial customs across continents centuries ago.',
+                            'Societies sharing comparable rainfall patterns inevitably evolve identical legal and art systems.'
+                        ],
+                        correctAnswer: 'Underlying human social functions are universal, while their symbolic expressions remain local.',
+                        hint: 'Separate the shared social problems every human community must solve from the culturally specific customs invented to solve them.',
+                        successMsg: 'Accurate distinction. Cultural universals reflect shared human needs for cohesion, memory, and governance, while local history and ecology shape how each society expresses those functions.'
+                    },
+                    {
+                        conceptId: 7,
+                        conceptTitle: 'Surface Artefacts vs. Deep-Structure Culture',
+                        instruction: 'An international organisation schedules an annual cultural food festival yet ignores differing staff expectations around hierarchy, feedback, and collective decision-making. Why do anthropologists diagnose this strategy as treating only surface culture?',
+                        visualGlyph: '🧊',
+                        options: [
+                            'Visible cuisine and dress mask deeper unspoken values governing trust, authority, and conflict.',
+                            'Culinary heritage evolves too slowly to provide reliable evidence about a society’s daily habits.',
+                            'Formal organisational policies automatically override deeply socialised cultural norms at work.'
+                        ],
+                        correctAnswer: 'Visible cuisine and dress mask deeper unspoken values governing trust, authority, and conflict.',
+                        hint: 'Apply the cultural iceberg model: celebrating visible artefacts does not address the tacit assumptions beneath everyday collaboration.',
+                        successMsg: 'Well analysed. While food and attire are important entry points, cross-cultural friction almost always arises from unexamined deep-structure norms around communication style, hierarchy, and accountability.'
+                    },
+                    {
+                        conceptId: 8,
+                        conceptTitle: 'Cognitive Diversity in Complex Problem-Solving',
+                        instruction: 'A municipal climate-adaptation panel debates recruiting members with identical technical credentials for speed versus assembling culturally and disciplinarily diverse analysts. Under high uncertainty, why does diverse composition often outperform homogeneous expertise?',
+                        visualGlyph: '🌈',
+                        options: [
+                            'Varied lived frameworks expose blind spots and challenge groupthink across complex trade-offs.',
+                            'Homogeneous teams always lack sufficient technical literacy to interpret environmental datasets.',
+                            'Diverse panels automatically reach unanimous agreement faster without structured facilitation.'
+                        ],
+                        correctAnswer: 'Varied lived frameworks expose blind spots and challenge groupthink across complex trade-offs.',
+                        hint: 'Homogeneous groups can reach fast consensus, yet consider what happens to unchallenged assumptions when facing complex, novel problems.',
+                        successMsg: 'Correct. Although diverse groups require skilled facilitation to manage friction, varied heuristics and local knowledge prevent costly groupthink and yield more resilient policy designs.'
+                    },
+                    {
+                        conceptId: 9,
+                        conceptTitle: 'Global Supply-Chain Interdependence & Systemic Shock',
+                        instruction: 'When a drought in one agricultural export basin coincides with a semiconductor factory shutdown overseas, Aotearoa hospitals and supermarkets both experience shortages. What structural feature of modern globalisation drives these cascading disruptions?',
+                        visualGlyph: '🔗',
+                        options: [
+                            'Just-in-time cross-border supply chains tightly couple distant economies and shared risks.',
+                            'International maritime law prohibits island states from maintaining emergency domestic stockpiles.',
+                            'Global interdependence affects luxury consumer electronics while leaving food systems insulated.'
+                        ],
+                        correctAnswer: 'Just-in-time cross-border supply chains tightly couple distant economies and shared risks.',
+                        hint: 'Trace how efficiency-focused, cross-border production networks transmit a localised shock rapidly across unrelated domestic sectors.',
+                        successMsg: 'Sharp diagnosis. Interdependence lowers unit costs through specialisation, yet tightly coupled just-in-time networks amplify vulnerability to regional climate, logistical, or geopolitical shocks.'
+                    },
+                    {
+                        conceptId: 10,
+                        conceptTitle: 'Operationalising Manaakitanga in Institutional Onboarding',
+                        instruction: 'A secondary school welcomes new international students with a printed rulebook, yet newcomers still report isolation and reluctance to ask questions in class. Which systemic adjustment best operationalises Manaakitanga rather than passive politeness?',
+                        visualGlyph: '🌿',
+                        options: [
+                            'Embedding peer tuakana-teina mentoring, accurate name pronunciation, and reciprocal voice channels.',
+                            'Allowing newcomers an entire silent term apart from group work to avoid social discomfort.',
+                            'Assessing newcomers strictly on local idioms first so classroom expectations stay standardised.'
+                        ],
+                        correctAnswer: 'Embedding peer tuakana-teina mentoring, accurate name pronunciation, and reciprocal voice channels.',
+                        hint: 'Manaakitanga actively uplifts a guest’s dignity and agency rather than leaving newcomers to navigate unspoken rules alone.',
+                        successMsg: 'Well framed. Operationalising Manaakitanga moves beyond passive courtesy into deliberate institutional support that protects newcomers’ dignity and enables genuine reciprocal participation.'
+                    }
+                ]
+            },
+            {
+                id: 3,
+                stage: 'Module 3 • SOLO Relational (Merit)',
+                title: '3. Sociolinguistics & Material Culture',
+                icon: '💬',
+                subject: 'Language Vitality, Pragmatics, Agro-Ecology & Textiles',
+                characterId: 'svg-kiwi',
+                questions: [
+                    {
+                        conceptId: 11,
+                        conceptTitle: 'Language Vitality & Ecological Knowledge Systems',
+                        instruction: 'With over 7,000+ languages globally and nearly half threatened within a century, some economists argue universal translation software renders language revitalisation obsolete. Why do sociolinguists and ecologists reject that assumption?',
+                        visualGlyph: '🗣️',
+                        options: [
+                            'Languages encode irreplaceable relational worldviews, oral histories, and local ecological taxonomies.',
+                            'Automated translators cannot process non-European syntax or store historical audio recordings.',
+                            'Monolingual societies consistently demonstrate lower rates of scientific literacy and numeracy.'
+                        ],
+                        correctAnswer: 'Languages encode irreplaceable relational worldviews, oral histories, and local ecological taxonomies.',
+                        hint: 'Consider what disappears when a language loses intergenerational speakers—even if its dictionary words are archived digitally.',
+                        successMsg: 'Precisely. Language revitalisation protects living conceptual frameworks—including fine-grained indigenous taxonomies for winds, soils, and seasonal cycles that direct word-for-word translation flattens.'
+                    },
+                    {
+                        conceptId: 12,
+                        conceptTitle: 'Pragmatics of Cultural Greetings & Relational Framing',
+                        instruction: 'Comparing Aotearoa greetings wishing vitality and health with South Asian greetings honouring inner dignity, a diplomacy trainer warns delegates against treating greetings as interchangeable noise. What pragmatic function do authentic greetings perform?',
+                        visualGlyph: '👋',
+                        options: [
+                            'They signal the relational ethics and social hierarchy framing the entire upcoming interaction.',
+                            'They serve purely as phonetic warm-ups carrying identical literal intent across all languages.',
+                            'They lock negotiators into binding legal commitments before substantive policy talks open.'
+                        ],
+                        correctAnswer: 'They signal the relational ethics and social hierarchy framing the entire upcoming interaction.',
+                        hint: 'Look beyond literal dictionary glosses to how opening rituals establish mutual respect and psychological safety between speakers.',
+                        successMsg: 'Well observed. Pragmatic literacy recognises that greetings encode cultural priorities—vitality, peace, or reciprocal dignity—setting the relational foundation for trust before negotiation begins.'
+                    },
+                    {
+                        conceptId: 13,
+                        conceptTitle: 'Agro-Ecological Determinants of Staple Food Systems',
+                        instruction: 'Analysing pre-industrial diets across wetland Southeast Asia, highland Mexico, and volcanic Polynesian islands reveals distinct staple crops—rice, maize, and kūmara. Which interacting variables primarily drove these enduring dietary divergences?',
+                        visualGlyph: '🌾',
+                        options: [
+                            'Regional hydrology, soil fertility, frost windows, and generations of selective crop domestication.',
+                            'Arbitrary royal decrees prohibiting farmers from cultivating grains imported from neighbours.',
+                            'Genetic differences in human digestion that prevented communities from eating unfamiliar starches.'
+                        ],
+                        correctAnswer: 'Regional hydrology, soil fertility, frost windows, and generations of selective crop domestication.',
+                        hint: 'Connect crop physiology—such as flooded paddy tolerance versus volcanic soil drainage—with long-term agricultural experimentation.',
+                        successMsg: 'Correct. Staple food systems co-evolved with local microclimates and soils through sophisticated human agronomy, such as Māori adapting tropical kūmara storage pits for Aotearoa’s temperate winters.'
+                    },
+                    {
+                        conceptId: 14,
+                        conceptTitle: 'Culinary Diplomacy & Intergroup Contact Theory',
+                        instruction: 'A diverse regional council pairs a community kai night with structured table storytelling between long-term residents and recent migrants. Drawing on intergroup contact theory, why does this design reduce polarisation better than isolated lectures?',
+                        visualGlyph: '🍲',
+                        options: [
+                            'Shared hospitality creates equal-status, cooperative contact that humanises unfamiliar neighbours.',
+                            'Tasting unfamiliar dishes automatically resolves underlying housing and wage policy disagreements.',
+                            'Informal meals work primarily because participants avoid discussing any cultural differences.'
+                        ],
+                        correctAnswer: 'Shared hospitality creates equal-status, cooperative contact that humanises unfamiliar neighbours.',
+                        hint: 'Consider Gordon Allport’s contact conditions: equal status, shared goals, and low-threat social warmth.',
+                        successMsg: 'Sound reasoning. While culinary diplomacy cannot replace structural equity policy, equal-status hospitality lowers threat responses and builds the interpersonal trust needed for constructive civic dialogue.'
+                    },
+                    {
+                        conceptId: 15,
+                        conceptTitle: 'Thermoregulation & Material Engineering of Heritage Textiles',
+                        instruction: 'Environmental designers compare loose desert linen robes with dense Andean alpaca weaves and traditional harakeke rain capes. Rather than viewing regional dress as mere ornament, what engineering principle explains these contrasting silhouettes?',
+                        visualGlyph: '👘',
+                        options: [
+                            'Traditional garments optimise local fibres for convective cooling, insulation, or water shedding.',
+                            'Pre-industrial weavers lacked dyeing techniques, forcing garments to remain strictly utilitarian.',
+                            'Heavy layered textiles trap radiant heat uniformly regardless of air gaps or fibre moisture.'
+                        ],
+                        correctAnswer: 'Traditional garments optimise local fibres for convective cooling, insulation, or water shedding.',
+                        hint: 'Compare how airflow beneath shade-giving fabric aids evaporative cooling in dry heat versus lofted fibres trapping still air in mountain cold.',
+                        successMsg: 'Spot on. Heritage textiles combine sophisticated passive thermoregulation using locally renewable fibres with visual iconography expressing lineage, status, and place.'
+                    }
+                ]
+            },
+            {
+                id: 4,
+                stage: 'Module 4 • SOLO Relational (Merit)',
+                title: '4. Vernacular Design & Heritage',
+                icon: '🏮',
+                subject: 'Bioclimatic Homes, Calendars, Heritage & Borders',
+                characterId: 'svg-kakapo',
+                questions: [
+                    {
+                        conceptId: 16,
+                        conceptTitle: 'Bioclimatic Vernacular Architecture vs. Mechanical Imports',
+                        instruction: 'Developers replace stilted bamboo flood-zone housing and high-thermal-mass earth homes with sealed glass towers requiring continuous air-conditioning. Why do sustainable architects increasingly study vernacular designs for climate resilience?',
+                        visualGlyph: '🏛️',
+                        options: [
+                            'Vernacular buildings exploit passive airflow, thermal mass, and elevation using local materials.',
+                            'Traditional structures always outperform reinforced concrete during major seismic ground shaking.',
+                            'Vernacular construction eliminates all building-code maintenance costs across tropical climates.'
+                        ],
+                        correctAnswer: 'Vernacular buildings exploit passive airflow, thermal mass, and elevation using local materials.',
+                        hint: 'Contrast energy-intensive mechanical cooling with passive architectural geometry tuned to local sun angles, monsoon water, and diurnal swings.',
+                        successMsg: 'Well analysed. Modern bioclimatic design adapts vernacular passive principles—shading, elevation, and thermal mass—with contemporary seismic engineering to slash operational energy demand.'
+                    },
+                    {
+                        conceptId: 17,
+                        conceptTitle: 'Lunisolar & Sidereal Calendars in Ecological Management',
+                        instruction: 'Public officials explain why Matariki, Diwali, and Lunar New Year shift annually on the Gregorian calendar. Beyond ceremonial timing, why did indigenous communities maintain maramataka and lunisolar calendars alongside solar seasons?',
+                        visualGlyph: '✨',
+                        options: [
+                            'Synchronising lunar phases and star risings tracks tides, spawning cycles, and planting windows.',
+                            'Solar Gregorian calendars drift by nearly two full months every decade without leap corrections.',
+                            'Pre-modern astronomers could observe moonlight easily yet lacked methods to track solstices.'
+                        ],
+                        correctAnswer: 'Synchronising lunar phases and star risings tracks tides, spawning cycles, and planting windows.',
+                        hint: 'Think of the ecological signals tied directly to lunar gravitational cycles—such as spring tides and marine behaviour—that pure solar dates omit.',
+                        successMsg: 'Correct. Lunisolar and stellar calendars like the maramataka integrate solar seasonality with tidal and lunar ecological cues, guiding sustainable harvesting and community renewal.'
+                    },
+                    {
+                        conceptId: 18,
+                        conceptTitle: 'Intangible Cultural Heritage & Embodied Transmission',
+                        instruction: 'During a curriculum review, a critic claims filming a single kapa haka performance preserves the art form indefinitely, making live rōpū funding unnecessary. Why does UNESCO’s intangible heritage framework counter that argument?',
+                        visualGlyph: '🎶',
+                        options: [
+                            'Living performance transmits kinetic precision, collective mana, and adaptive meaning across peers.',
+                            'Digital video compression degrades audio frequencies faster than oral memory can retain lyrics.',
+                            'Traditional choreography remains strictly frozen across centuries and rejects creative composition.'
+                        ],
+                        correctAnswer: 'Living performance transmits kinetic precision, collective mana, and adaptive meaning across peers.',
+                        hint: 'Compare an archival recording with the living community practice that mentors new composers, leaders, and performers.',
+                        successMsg: 'Sharp critique. Archives document a moment, but intangible cultural heritage survives only through active intergenerational practice, mentorship, and community ownership.'
+                    },
+                    {
+                        conceptId: 19,
+                        conceptTitle: 'Pūrākau as Longitudinal Environmental Risk Records',
+                        instruction: 'Geomorphologists studying river avulsions and coastal inundation notice ancestral Pūrākau warning of a taniwha at specific unstable bends and low-lying flats. How should modern hazard planners interpret such oral narratives?',
+                        visualGlyph: '📖',
+                        options: [
+                            'As multi-generational empirical observations encoding recurring landscape hazards and safe siting.',
+                            'As literal geological measurements that replace hydrodynamic flood-modelling software entirely.',
+                            'As purely symbolic folklore unrelated to physical erosion, liquefaction, or storm-surge zones.'
+                        ],
+                        correctAnswer: 'As multi-generational empirical observations encoding recurring landscape hazards and safe siting.',
+                        hint: 'Instrumental river gauges in Aotearoa rarely exceed 150 years—what time horizon can intergenerational oral narratives capture?',
+                        successMsg: 'Well synthesised. Integrating ancestral Pūrākau with instrumental hydrology strengthens hazard planning by extending local memory across rare, multi-century flood and seismic return intervals.'
+                    },
+                    {
+                        conceptId: 20,
+                        conceptTitle: 'Passport Regimes & Asymmetric Global Mobility',
+                        instruction: 'While passports verify identity and nationality for safe border clearance, global mobility indices reveal vast differences in visa-free entry across nationalities. What geopolitical reality does this passport asymmetry reflect?',
+                        visualGlyph: '🛂',
+                        options: [
+                            'Border access hinges on bilateral diplomacy, economic reciprocity, and perceived migration risk.',
+                            'All sovereign states automatically grant identical visa-free entry under United Nations charters.',
+                            'Passport strength depends strictly on a country’s geographic proximity to major aviation hubs.'
+                        ],
+                        correctAnswer: 'Border access hinges on bilateral diplomacy, economic reciprocity, and perceived migration risk.',
+                        hint: 'Ask why citizens of two equally peaceful nations may face very different visa scrutiny when applying to enter the same country.',
+                        successMsg: 'Accurate insight. Beyond basic identity verification, passport mobility reflects unequal diplomatic alliances, economic leverage, and asymmetric trust between states.'
+                    }
+                ]
+            },
+            {
+                id: 5,
+                stage: 'Module 5 • SOLO Relational (Merit)',
+                title: '5. Networks, Trade-Offs & Tilt',
+                icon: '✈️',
+                subject: 'Aviation Decarbonisation, Subsea Cables, UTC & Tilt',
+                characterId: 'svg-kea',
+                questions: [
+                    {
+                        conceptId: 21,
+                        conceptTitle: 'Aviation Connectivity vs. Decarbonisation Constraints',
+                        instruction: 'Long-haul aviation connects Aotearoa exporters, whānau, and humanitarian teams to distant markets within 24 hours, yet accounts for a stubborn share of transport emissions. Why is long-haul flight far harder to electrify than urban rail?',
+                        visualGlyph: '✈️',
+                        options: [
+                            'Current batteries lack the energy density per kilogram needed for transoceanic aircraft payload.',
+                            'Jet turbines operate efficiently only because high-altitude air contains denser oxygen levels.',
+                            'Maritime container vessels emit more carbon per tonne-kilometre than long-haul cargo jets.'
+                        ],
+                        correctAnswer: 'Current batteries lack the energy density per kilogram needed for transoceanic aircraft payload.',
+                        hint: 'Consider the weight-to-energy penalty: an aircraft must lift its own stored energy across thousands of kilometres of open ocean.',
+                        successMsg: 'Exact physics. Because jet fuel stores vastly more energy per kilogram than current lithium batteries, decarbonising long-haul aviation requires sustainable aviation fuels, efficiency gains, and demand management.'
+                    },
+                    {
+                        conceptId: 22,
+                        conceptTitle: 'Subsea Fibre-Optic Geopolitics & Infrastructure Resilience',
+                        instruction: 'Roughly 98% of intercontinental internet traffic traverses narrow undersea fibre-optic cables rather than satellites, with island nations relying on a handful of coastal landing stations. Why do national security planners treat subsea cables as critical vulnerabilities?',
+                        visualGlyph: '💻',
+                        options: [
+                            'Anchor drags, seabed landslides, or sabotage can sever banking, cloud, and emergency links.',
+                            'Undersea optical glass dissolves rapidly in cold abyssal water, requiring annual replacement.',
+                            'Low-Earth-orbit satellites already carry excess bandwidth to replace every subsea cable instantly.'
+                        ],
+                        correctAnswer: 'Anchor drags, seabed landslides, or sabotage can sever banking, cloud, and emergency links.',
+                        hint: 'Recall the 2022 Hunga Tonga eruption: what happened to national communications when a single seabed fibre cable snapped?',
+                        successMsg: 'Strong systems analysis. Satellites provide vital backup, yet only multi-route subsea cables deliver the capacity and low latency modern economies need—making redundant routing essential for resilience.'
+                    },
+                    {
+                        conceptId: 23,
+                        conceptTitle: 'UTC Longitude Architecture & Political Time Zones',
+                        instruction: 'While Earth’s 360° rotation divides neatly into 24 fifteen-degree longitude bands around Coordinated Universal Time (UTC), countries like China and India maintain single national time zones across wide longitudes. Why do real time borders zig-zag politically?',
+                        visualGlyph: '🕒',
+                        options: [
+                            'Governments trade strict solar-noon alignment for domestic administrative and trade unity.',
+                            'Magnetic pole drift bends meridian boundaries across large Eurasian continental landmasses.',
+                            'International aviation rules prohibit neighbouring countries from sharing identical UTC offsets.'
+                        ],
+                        correctAnswer: 'Governments trade strict solar-noon alignment for domestic administrative and trade unity.',
+                        hint: 'Weigh astronomical convenience (noon matching peak Sun) against national rail schedules, financial markets, and border towns.',
+                        successMsg: 'Correct. Time zones begin with Earth’s rotational geometry, yet sovereign states regularly bend zone lines to keep economic hubs, islands, or entire countries on one synchronised civil clock.'
+                    },
+                    {
+                        conceptId: 24,
+                        conceptTitle: 'Axial Obliquity & Hemispheric Insolation Asymmetry',
+                        instruction: 'Earth reaches perihelion—its closest orbital point to the Sun—in early January, yet the Northern Hemisphere is deep in winter while Aotearoa experiences summer. Which orbital mechanism explains why axial tilt outweighs orbital distance?',
+                        visualGlyph: '🌐',
+                        options: [
+                            'Earth’s 23.5° tilt concentrates solar angle and extends day length in the sunward hemisphere.',
+                            'Southern ocean currents generate more geothermal heat in January than northern continents.',
+                            'Elliptical orbital distance alters solar energy by nearly forty percent between July and January.'
+                        ],
+                        correctAnswer: 'Earth’s 23.5° tilt concentrates solar angle and extends day length in the sunward hemisphere.',
+                        hint: 'Compare how directly sunlight strikes a tilted surface—and for how many daylight hours—versus the modest 3% orbital distance variation.',
+                        successMsg: 'Spot on. Because Earth’s orbit is nearly circular, the 23.5° axial obliquity governs both beam concentration per square metre and daylight duration, producing opposite hemispheric seasons.'
+                    },
+                    {
+                        conceptId: 25,
+                        conceptTitle: 'Vexillology, Civic Identity & Symbolic Contestation',
+                        instruction: 'National flag referendums—such as Aotearoa’s 2015–2016 debate—regularly spark fierce public passion despite leaving laws and budgets unchanged. Why do political scientists treat national emblems as high-stakes civic instruments rather than minor graphic design?',
+                        visualGlyph: '🏳️',
+                        options: [
+                            'Flags condense contested narratives of colonial history, indigenous identity, and shared belonging.',
+                            'Altering a national flag automatically invalidates existing passports and overseas trade treaties.',
+                            'Vexillological committees enforce strict legal quotas requiring identical colour ratios worldwide.'
+                        ],
+                        correctAnswer: 'Flags condense contested narratives of colonial history, indigenous identity, and shared belonging.',
+                        hint: 'Consider why citizens hold deeply divergent emotional attachments to symbols representing historical sacrifice versus future bicultural identity.',
+                        successMsg: 'Insightful reading. National iconography acts as a visible shorthand for collective identity, making design debates a proxy for deeper civic questions about history, sovereignty, and belonging.'
+                    }
+                ]
+            },
+            {
+                id: 6,
+                stage: 'Module 6 • SOLO Relational (Merit)',
+                title: '6. Empathy, Science & Trade',
+                icon: '🛰️',
+                subject: 'Cognitive Empathy, Active Listening, Aid & Trade',
+                characterId: 'svg-whio',
+                questions: [
+                    {
+                        conceptId: 26,
+                        conceptTitle: 'Cognitive Empathy vs. Dismissive Positivity',
+                        instruction: 'After a peer’s extended family loses property in an overseas flood, one classmate urges them to stay positive while another asks how their whānau are coping and listens quietly. Why does the second response build stronger cross-cultural solidarity?',
+                        visualGlyph: '💗',
+                        options: [
+                            'Validating distress demonstrates cognitive perspective-taking instead of shutting down grief.',
+                            'Optimistic reframing is strictly harmful only when spoken across differing national languages.',
+                            'Effective empathy requires matching another person’s panic so neither person feels calm.'
+                        ],
+                        correctAnswer: 'Validating distress demonstrates cognitive perspective-taking instead of shutting down grief.',
+                        hint: 'Contrast toxic positivity—which prioritises the listener’s comfort—with grounded empathy that acknowledges reality without collapsing into panic.',
+                        successMsg: 'Well distinguished. Mature empathy combines emotional attunement with perspective-taking, creating psychological safety rather than pressuring someone to mask legitimate grief.'
+                    },
+                    {
+                        conceptId: 27,
+                        conceptTitle: 'Ethnographic Active Listening & Epistemic Humility',
+                        instruction: 'Student researchers interviewing Pacific elders on coastal erosion notice their pre-written checklist interrupts longer relational introductions. Adjusting their protocol to allow unhurried oral framing yields richer insights. Which research principle explains this gain?',
+                        visualGlyph: '👂',
+                        options: [
+                            'Epistemic humility aligns inquiry pace with community norms, unlocking contextual knowledge.',
+                            'Unstructured interviews automatically eliminate confirmation bias without analytical verification.',
+                            'Strict standardised timing guarantees deeper candour across every cultural interview setting.'
+                        ],
+                        correctAnswer: 'Epistemic humility aligns inquiry pace with community norms, unlocking contextual knowledge.',
+                        hint: 'Ask what happens to data quality when researchers impose rapid question-and-answer pacing on cultures that build trust relationally first.',
+                        successMsg: 'Accurate methodology. Epistemic humility recognises that how knowledge is shared matters as much as what is asked; respecting relational pacing surfaces nuance that rigid questionnaires miss.'
+                    },
+                    {
+                        conceptId: 28,
+                        conceptTitle: 'Multilateral Scientific Governance Under Geopolitical Tension',
+                        instruction: 'Despite periodic diplomatic friction on Earth, partner agencies sustained International Space Station operations and Antarctic Treaty research for decades. What institutional incentive keeps multilateral big-science alliances intact under political strain?',
+                        visualGlyph: '🛰️',
+                        options: [
+                            'Shared capital costs, complementary technical modules, and reciprocal access deter unilateral exit.',
+                            'Orbital law removes all national jurisdiction once astronauts cross the atmospheric boundary.',
+                            'Big-science projects operate completely outside government funding through private donations.'
+                        ],
+                        correctAnswer: 'Shared capital costs, complementary technical modules, and reciprocal access deter unilateral exit.',
+                        hint: 'Look at the mutual dependency built into joint megaprojects: no single agency owns every critical life-support or propulsion subsystem.',
+                        successMsg: 'Strong geopolitical analysis. Interlocking technical dependencies and pooled costs raise the penalty of unilateral withdrawal, creating durable islands of peaceful scientific diplomacy.'
+                    },
+                    {
+                        conceptId: 29,
+                        conceptTitle: 'Sovereignty-Respecting Humanitarian Logistics in the Pacific',
+                        instruction: 'Following a Category 5 cyclone in a Pacific Island neighbour, unsolicited donated clothing clogs airport tarmac space needed for water purifiers and local contractors. What principle of modern humanitarian logistics prevents this failure mode?',
+                        visualGlyph: '🚁',
+                        options: [
+                            'Coordinating cash grants and requested technical aid directly under host-government leadership.',
+                            'Shipping maximum volumes of unsorted surplus goods immediately before local assessments finish.',
+                            'Routing all emergency recovery budgets exclusively through overseas contractors to ensure speed.'
+                        ],
+                        correctAnswer: 'Coordinating cash grants and requested technical aid directly under host-government leadership.',
+                        hint: 'Compare well-meaning unsolicited goods that bottleneck ports with host-led needs assessments that also strengthen local markets.',
+                        successMsg: 'Precisely. Effective disaster solidarity respects host sovereignty, avoids supply-chain bottlenecks, and pairs targeted technical support with cash transfers that keep local economies functioning.'
+                    },
+                    {
+                        conceptId: 30,
+                        conceptTitle: 'Comparative Advantage vs. Trade Concentration Risk',
+                        instruction: 'Aotearoa earns vital export revenue specialising in dairy, horticulture, and software while importing pharmaceuticals and electronics. Why do trade economists celebrate comparative advantage yet simultaneously warn against relying on one export market?',
+                        visualGlyph: '🚢',
+                        options: [
+                            'Specialisation boosts efficiency, yet concentrated markets expose domestic incomes to sudden tariffs.',
+                            'Comparative advantage requires nations to export strictly raw goods rather than high-tech services.',
+                            'Import reliance eliminates all gains from trade whenever currencies fluctuate by two percent.'
+                        ],
+                        correctAnswer: 'Specialisation boosts efficiency, yet concentrated markets expose domestic incomes to sudden tariffs.',
+                        hint: 'Balance the textbook efficiency gains of specialising in regional strengths against the geopolitical risk of having one dominant buyer.',
+                        successMsg: 'Balanced economic reasoning. Comparative advantage raises living standards through efficient exchange, but prudent small trading nations diversify export partners and product complexity to buffer shocks.'
+                    }
+                ]
+            },
+            {
+                id: 7,
+                stage: 'Module 7 • SOLO Relational (Merit)',
+                title: '7. Te Tiriti & Structural Inclusion',
+                icon: '🌿',
+                subject: 'Tangata Whenua, Legal Personhood, Tikanga & Co-Design',
+                characterId: 'svg-tui',
+                questions: [
+                    {
+                        conceptId: 31,
+                        conceptTitle: 'Te Tiriti o Waitangi: Kāwanatanga & Tino Rangatiratanga',
+                        instruction: 'Reviewing Crown-Māori partnership frameworks, senior history students examine the distinct obligations in Te Tiriti o Waitangi. How does recognising Tangata Whenua status shape contemporary public governance beyond symbolic acknowledgement?',
+                        visualGlyph: '🌿',
+                        options: [
+                            'It embeds ongoing co-governance duties balancing Crown kāwanatanga with tino rangatiratanga.',
+                            'It restricts treaty obligations strictly to rural conservation land rather than urban services.',
+                            'It treats historical agreements as settled museum documents with no modern policy standing.'
+                        ],
+                        correctAnswer: 'It embeds ongoing co-governance duties balancing Crown kāwanatanga with tino rangatiratanga.',
+                        hint: 'Contrast one-off ceremonial gestures with the active constitutional balance between Crown governance and Māori self-determination over taonga.',
+                        successMsg: 'Well articulated. Te Tiriti establishes an enduring relational framework—requiring modern institutions to uphold partnership, active protection, and equitable participation alongside Tangata Whenua.'
+                    },
+                    {
+                        conceptId: 32,
+                        conceptTitle: 'Te Awa Tupua & Rights-of-Nature Jurisprudence',
+                        instruction: 'In 2017, Aotearoa legislation recognised Te Awa Tupua—the Whanganui River from mountains to sea—as a legal person with appointed guardians, drawing global legal attention. How does this Kaitiakitanga model diverge from conventional property law?',
+                        visualGlyph: '🏔️',
+                        options: [
+                            'It grants the catchment intrinsic legal standing rather than treating water as an extractable asset.',
+                            'It prohibits all recreational swimming, kayaking, and lawful community use along riverbanks.',
+                            'It assumes ecological degradation reverses automatically once legal ownership is transferred.'
+                        ],
+                        correctAnswer: 'It grants the catchment intrinsic legal standing rather than treating water as an extractable asset.',
+                        hint: 'Ask whose interests a court can weigh when a river itself holds legal personality represented by joint Crown and iwi guardians.',
+                        successMsg: 'Strong legal synthesis. Te Awa Tupua translates Māori whakapapa—recognising an indivisible living whole—into statutory personhood, inspiring rights-of-nature legislation internationally.'
+                    },
+                    {
+                        conceptId: 33,
+                        conceptTitle: 'Pōwhiri & Tikanga as Relational Risk Management',
+                        instruction: 'A foreign delegation initially perceives a formal Pōwhiri—spanning karanga, speeches, waiata, Hongi, and shared kai—as an unnecessary delay before contract talks. How do cultural analysts explain its functional role in high-stakes diplomacy?',
+                        visualGlyph: '🤝',
+                        options: [
+                            'Structured protocol clears tension, establishes transparent accountability, and shifts guests into trust.',
+                            'The ceremony tests visitors’ memorisation of ancestral lines to filter out unqualified negotiators.',
+                            'Formal welcome rituals replace the need for written legal agreements once shared meals conclude.'
+                        ],
+                        correctAnswer: 'Structured protocol clears tension, establishes transparent accountability, and shifts guests into trust.',
+                        hint: 'Trace the deliberate progression from formal distance on the marae ātea to shared breath in the Hongi and relaxed unity over kai.',
+                        successMsg: 'Precisely. Pōwhiri is sophisticated relational governance—lifting formal tapu step by step so hosts and visitors enter substantive negotiations on transparent, respectful footing.'
+                    },
+                    {
+                        conceptId: 34,
+                        conceptTitle: 'Compositional Diversity vs. Structural Inclusion',
+                        instruction: 'A national youth advisory board achieves balanced ethnic and regional representation, yet agendas are set beforehand and meetings run purely on rapid parliamentary debate, silencing quieter perspectives. What analytical gap persists?',
+                        visualGlyph: '⚖️',
+                        options: [
+                            'Compositional diversity exists on paper, yet structural inclusion and shared power remain absent.',
+                            'Representational quotas inevitably lower decision quality unless members share one debate style.',
+                            'Inclusion requires suppressing strong viewpoints so every meeting avoids vigorous disagreement.'
+                        ],
+                        correctAnswer: 'Compositional diversity exists on paper, yet structural inclusion and shared power remain absent.',
+                        hint: 'Separate who is invited into the room from who controls the agenda, speaking norms, and final decision authority.',
+                        successMsg: 'Clear diagnosis. Counting varied identities achieves surface diversity; structural inclusion redesigns facilitation, agenda-setting, and decision power so every perspective genuinely influences outcomes.'
+                    },
+                    {
+                        conceptId: 35,
+                        conceptTitle: 'Universal Co-Design vs. Retrofit Accommodation',
+                        instruction: 'Organising an inter-school summit, planners design standard schedules first and only later notice conflicts for wheelchair users and students observing Ramadan fasting. Why is upfront universal co-design superior to last-minute accommodation?',
+                        visualGlyph: '🎨',
+                        options: [
+                            'Co-designing with affected peers removes systemic barriers early and preserves equal dignity.',
+                            'Retrofitting schedules after registration always costs less time than consulting participants early.',
+                            'Universal design requires eliminating competitive or timed events so every session is identical.'
+                        ],
+                        correctAnswer: 'Co-designing with affected peers removes systemic barriers early and preserves equal dignity.',
+                        hint: 'Compare being treated as an afterthought needing special exemptions versus shaping an accessible environment from the outset.',
+                        successMsg: 'Well reasoned. Upfront universal co-design—grounded in "nothing about us without us"—builds flexible spaces, rest zones, and accessible formats that benefit every participant.'
+                    }
+                ]
+            },
+            {
+                id: 8,
+                stage: 'Module 8 • SOLO Relational (Merit)',
+                title: '8. Peace, Climate & Mobility',
+                icon: '🕊️',
+                subject: 'Positive Peace, UNCLOS, Climate Commons & Migration',
+                characterId: 'svg-ruru',
+                questions: [
+                    {
+                        conceptId: 36,
+                        conceptTitle: 'Galtung’s Positive Peace vs. Negative Peace',
+                        instruction: 'A post-conflict ceasefire halts armed fighting, yet displaced communities still lack legal land tenure, clean water, and fair political representation. Using peace-studies theory, why do analysts warn this fragile lull is not lasting peace?',
+                        visualGlyph: '🕊️',
+                        options: [
+                            'Absence of open violence is negative peace; durable positive peace requires structural justice.',
+                            'Ceasefires collapse primarily because citizens hold open elections too soon after treaties.',
+                            'True peace requires halting all public dissent and labour disputes across national borders.'
+                        ],
+                        correctAnswer: 'Absence of open violence is negative peace; durable positive peace requires structural justice.',
+                        hint: 'Recall Johan Galtung’s distinction between merely halting direct violence and dismantling the structural inequities that spark renewed conflict.',
+                        successMsg: 'Exact theoretical framing. While negative peace stops immediate bloodshed, positive peace builds equitable institutions, human rights, and trusted conflict resolution that endure.'
+                    },
+                    {
+                        conceptId: 37,
+                        conceptTitle: 'Multilateral Maritime Arbitration & Shared Fisheries',
+                        instruction: 'Two coastal states claim overlapping pelagic tuna stocks beyond their territorial seas, risking naval standoffs and stock collapse. How does arbitration under the United Nations Convention on the Law of the Sea (UNCLOS) stabilise such disputes?',
+                        visualGlyph: '⚖️',
+                        options: [
+                            'It applies agreed maritime zones and science-based quotas to replace coercion with binding rules.',
+                            'It transfers full ownership of every international fishery permanently to the largest naval power.',
+                            'It bans commercial fishing entirely across the high seas until disputing states merge borders.'
+                        ],
+                        correctAnswer: 'It applies agreed maritime zones and science-based quotas to replace coercion with binding rules.',
+                        hint: 'Consider how transparent legal baselines and shared stock-assessment science align both nations around preventing mutual fishery collapse.',
+                        successMsg: 'Sound international-law analysis. Rules-based maritime frameworks lower escalation risks and protect migratory commons through jointly verified sustainable catch limits.'
+                    },
+                    {
+                        conceptId: 38,
+                        conceptTitle: 'Transboundary Atmospheric Commons & Radiative Forcing',
+                        instruction: 'Small Pacific atoll nations generate under 0.03% of global greenhouse gas emissions yet confront accelerating sea-level rise and saltwater intrusion into freshwater lenses. What physical property of Earth’s climate drives this profound geographic injustice?',
+                        visualGlyph: '🌡️',
+                        options: [
+                            'Long-lived greenhouse gases mix globally through the atmosphere, warming oceans worldwide.',
+                            'Industrial carbon emissions drift preferentially southward due to equatorial trade winds.',
+                            'Thermal expansion of seawater occurs exclusively around low-lying coral archipelagos.'
+                        ],
+                        correctAnswer: 'Long-lived greenhouse gases mix globally through the atmosphere, warming oceans worldwide.',
+                        hint: 'Trace how well-mixed atmospheric carbon dioxide drives global ocean thermal expansion and polar ice melt far from the original smokestacks.',
+                        successMsg: 'Accurate climate physics. Because Earth’s atmosphere is a single well-mixed commons, radiative forcing generated by high-emitting economies imposes severe disproportionate losses on low-lying Pacific states.'
+                    },
+                    {
+                        conceptId: 39,
+                        conceptTitle: 'Collective Action & Free-Rider Dynamics in Climate Accords',
+                        instruction: 'A commentator argues Aotearoa’s emissions are too small globally to justify domestic decarbonisation until major industrial emitters finish first. Why do game-theorists identify this reasoning as the classic free-rider trap undermining multilateral climate action?',
+                        visualGlyph: '🌱',
+                        options: [
+                            'If every mid-sized emitter delays unilaterally, collective inaction guarantees mutual climate harm.',
+                            'Small nations actually produce higher absolute carbon totals than major manufacturing powers.',
+                            'Domestic clean-energy transitions yield zero local health, energy-security, or export benefits.'
+                        ],
+                        correctAnswer: 'If every mid-sized emitter delays unilaterally, collective inaction guarantees mutual climate harm.',
+                        hint: 'Notice what happens when dozens of countries—each emitting under 2% individually—all use the same excuse simultaneously.',
+                        successMsg: 'Sharp game-theory insight. Countries emitting under 2% collectively account for a massive slice of global emissions; credible domestic action also strengthens diplomatic leverage and clean-tech competitiveness.'
+                    },
+                    {
+                        conceptId: 40,
+                        conceptTitle: 'Transnational Migration, Demographics & Remittances',
+                        instruction: 'Demographers studying ageing populations in Aotearoa examine skilled and family migration alongside financial remittances sent back to Pacific and Asian homelands. Why do contemporary economists reject portraying migration as a simple zero-sum loss?',
+                        visualGlyph: '🧳',
+                        options: [
+                            'Migrants relieve critical labour shortages and foster innovation while remittances aid home economies.',
+                            'International migration moves strictly in one permanent direction, severing economic ties home.',
+                            'New arrivals must assimilate culturally within one year before contributing net tax revenue.'
+                        ],
+                        correctAnswer: 'Migrants relieve critical labour shortages and foster innovation while remittances aid home economies.',
+                        hint: 'Evaluate the dual flows: skills, entrepreneurship, and demographic vitality in host countries alongside skills circulation and remittances abroad.',
+                        successMsg: 'Nuanced economic synthesis. Well-supported migration addresses demographic bottlenecks and enriches civic life, while transnational networks circulate capital and ideas—provided policies also mitigate source-country brain drain.'
+                    }
+                ]
+            },
+            {
+                id: 9,
+                stage: 'Module 9 • SOLO Extended Abstract (Excellence)',
+                title: '9. Heritage, Bias & Citizenship',
+                icon: '🏛️',
+                subject: 'Resettlement, Repatriation, Humility & Glocal Ethics',
+                characterId: 'svg-takahe',
+                questions: [
+                    {
+                        conceptId: 41,
+                        conceptTitle: 'Structural Whanaungatanga in Former-Refugee Resettlement',
+                        instruction: 'A regional resettlement agency finds former refugees with overseas medical and engineering degrees trapped in insecure entry-level work despite warm community welcomes. Which policy synthesis best pairs Whanaungatanga with structural equity?',
+                        visualGlyph: '🤗',
+                        options: [
+                            'Combining relational community buddies with streamlined credential bridging and language pathways.',
+                            'Expanding annual welcome banquets while keeping overseas qualification pathways unchanged.',
+                            'Directing newcomers exclusively toward non-technical roles until their children finish university.'
+                        ],
+                        correctAnswer: 'Combining relational community buddies with streamlined credential bridging and language pathways.',
+                        hint: 'Link interpersonal belonging with systemic barriers: warmth alone cannot unlock professional recognition without institutional pathways.',
+                        successMsg: 'Extended Abstract synthesis. Genuine Whanaungatanga pairs social belonging with fair structural pathways—recognising prior expertise so former refugees thrive and strengthen local communities.'
+                    },
+                    {
+                        conceptId: 42,
+                        conceptTitle: 'Taonga Repatriation & Co-Governance Museum Ethics',
+                        instruction: 'An overseas museum refuses to return ancestral Pacific carvings acquired during colonial conflict, arguing its climate-controlled vault guarantees broader international viewing. How does Te Papa’s Kaitiakitanga model reframe ethical curatorship?',
+                        visualGlyph: '🏛️',
+                        options: [
+                            'Living source communities hold primary moral authority over repatriation, display, and care.',
+                            'Physical preservation metrics automatically outweigh ancestral provenance and informed consent.',
+                            'Ethical museums must close public exhibitions entirely rather than negotiate shared loans.'
+                        ],
+                        correctAnswer: 'Living source communities hold primary moral authority over repatriation, display, and care.',
+                        hint: 'Question who holds the ethical right to decide whether an ancestral treasure is displayed, stored, or returned home.',
+                        successMsg: 'Powerful ethical critique. Modern restorative curatorship shifts museums from unilateral owners to accountable partners—prioritising source-community sovereignty, provenance transparency, and respectful repatriation.'
+                    },
+                    {
+                        conceptId: 43,
+                        conceptTitle: 'Ethnocentrism vs. Cultural Humility in Pluralistic Spaces',
+                        instruction: 'A workplace cultural-competency seminar distributes a fixed checklist of stereotypes about five nationalities, unintentionally increasing awkwardness among staff. Why do senior sociologists advocate lifelong cultural humility over static cultural-checklist mastery?',
+                        visualGlyph: '🌟',
+                        options: [
+                            'Cultural humility prompts ongoing self-reflection against ethnocentric bias and honours individuality.',
+                            'Cultural humility encourages professionals to ignore cultural context and treat everyone identically.',
+                            'Static nationality checklists fail solely because they omit enough dietary and holiday trivia.'
+                        ],
+                        correctAnswer: 'Cultural humility prompts ongoing self-reflection against ethnocentric bias and honours individuality.',
+                        hint: 'Compare claiming you have "mastered" another group via a static list versus staying reflexive about your own assumptions and power.',
+                        successMsg: 'Sophisticated distinction. Cultural humility treats intercultural understanding as an active discipline—examining one’s own ethnocentric defaults while listening to how each individual defines their identity.'
+                    },
+                    {
+                        conceptId: 44,
+                        conceptTitle: 'The Danger of a Single Story & Epistemic Sampling Bias',
+                        instruction: 'After international news coverage highlights only urban crime or poverty in Brazil, students express surprise upon collaborating with Brazilian aerospace engineers and environmental lawyers. What cognitive and media failure produced this surprise?',
+                        visualGlyph: '🔭',
+                        options: [
+                            'Unrepresentative media framing compresses diverse nations into one reductive stereotype.',
+                            'International journalism prohibits reporting positive scientific breakthroughs in South America.',
+                            'Reading any single region’s literature naturally prevents learners from appreciating global nuance.'
+                        ],
+                        correctAnswer: 'Unrepresentative media framing compresses diverse nations into one reductive stereotype.',
+                        hint: 'Connect Chimamanda Ngozi Adichie’s single-story warning with statistical sampling bias in news selection.',
+                        successMsg: 'Sharp media literacy. Repeated narrow frames create availability bias, mistaking one incomplete storyline for an entire society’s complexity—making diverse primary sources essential.'
+                    },
+                    {
+                        conceptId: 45,
+                        conceptTitle: 'Glocal Citizenship & Subsidiarity Across Scales',
+                        instruction: 'During a civics seminar, a student argues that prioritising local stream restoration or regional Te Tiriti obligations distracts from urgent global crises. How does the principle of glocal citizenship resolve this perceived tension?',
+                        visualGlyph: '🌏',
+                        options: [
+                            'Local stewardship and global solidarity reinforce each other through nested ecological and civic systems.',
+                            'Local civic action matters solely as symbolic practice until citizens join global diplomatic bodies.',
+                            'Global citizenship requires detaching from local heritage so loyalties remain strictly borderless.'
+                        ],
+                        correctAnswer: 'Local stewardship and global solidarity reinforce each other through nested ecological and civic systems.',
+                        hint: 'Consider how local watersheds feed global oceans and how local inclusive norms model the democratic ethics needed internationally.',
+                        successMsg: 'Extended Abstract mastery. Glocal citizenship rejects a false choice between home and planet: rooted local Kaitiakitanga provides both tangible impact and moral credibility on the global stage.'
+                    }
+                ]
+            },
+            {
+                id: 10,
+                stage: 'Module 10 • SOLO Extended Abstract (Excellence)',
+                title: '10. Applied Global Leadership',
+                icon: '🌉',
+                subject: 'Regenerative Travel, Agency, Protocol & Global Ethics',
+                characterId: 'svg-piwakawaka',
+                questions: [
+                    {
+                        conceptId: 46,
+                        conceptTitle: 'Regenerative Ecotourism vs. Economic Leakage',
+                        instruction: 'A foreign-owned safari resort markets itself as eco-friendly while channelling 80% of profits offshore and crowding wildlife corridors for close-up photos. Which governance criterion distinguishes genuinely regenerative tourism from greenwashing?',
+                        visualGlyph: '🐘',
+                        options: [
+                            'Local community ownership, measurable biodiversity restoration, and strict wildlife welfare limits.',
+                            'Replacing plastic room keycards with bamboo tokens while keeping visitor capacity uncapped.',
+                            'Prohibiting international travel entirely so rural conservation areas receive zero visitor funds.'
+                        ],
+                        correctAnswer: 'Local community ownership, measurable biodiversity restoration, and strict wildlife welfare limits.',
+                        hint: 'Follow both the ecological footprint and the economic revenue: who governs the land, and where does visitor income actually stay?',
+                        successMsg: 'Rigorous evaluation. Regenerative travel counters economic leakage and ecological stress by ensuring local guardians govern visitor limits and retain revenue to fund long-term habitat restoration.'
+                    },
+                    {
+                        conceptId: 47,
+                        conceptTitle: 'Cross-Linguistic Collaboration Under Asymmetry',
+                        instruction: 'At an international youth hackathon, fluent English speakers dominate rapid brainstorming while talented peers speaking English as an additional language fall silent. Which facilitation shift restores genuine cross-linguistic collaboration?',
+                        visualGlyph: '🤝',
+                        options: [
+                            'Using visual prototypes, moderated pauses, written idea boards, and shared leadership rotations.',
+                            'Speaking English at higher volume and speed so non-native peers adapt quickly to industry norms.',
+                            'Assigning non-native speakers exclusively to silent coding tasks away from strategic pitches.'
+                        ],
+                        correctAnswer: 'Using visual prototypes, moderated pauses, written idea boards, and shared leadership rotations.',
+                        hint: 'Recognise how linguistic fluency is often mistaken for intellectual ability unless teams deliberately design multimodal collaboration.',
+                        successMsg: 'Strong leadership strategy. Multimodal communication—sketches, shared text, paced turns, and rotated roles—neutralises linguistic asymmetry and unlocks every teammate’s analytical contribution.'
+                    },
+                    {
+                        conceptId: 48,
+                        conceptTitle: 'Navigating Unfamiliar Sacred & Cultural Protocols',
+                        instruction: 'Your school civics group is invited to a local mosque and an urban marae, yet several students hesitate for fear of committing an accidental cultural faux pas. What principled approach turns anxiety into respectful civic confidence?',
+                        visualGlyph: '🧭',
+                        options: [
+                            'Consulting hosts beforehand on expected protocols, arriving with humility, and correcting mistakes gracefully.',
+                            'Declining unfamiliar invitations until students complete formal university coursework on each tradition.',
+                            'Treating all public spaces identically to avoid drawing attention to differing religious or cultural norms.'
+                        ],
+                        correctAnswer: 'Consulting hosts beforehand on expected protocols, arriving with humility, and correcting mistakes gracefully.',
+                        hint: 'Distinguish fearful avoidance—which deepens community silos—from humble preparation that welcomes host guidance.',
+                        successMsg: 'Mature civic judgement. Respectful cross-cultural courage does not demand flawless prior mastery; proactive inquiry and graceful openness build lasting bridges between communities.'
+                    },
+                    {
+                        conceptId: 49,
+                        conceptTitle: 'Cross-Cultural Ethical Convergence & Reciprocity',
+                        instruction: 'Comparing indigenous Manaakitanga, Ubuntu philosophy, and the Universal Declaration of Human Rights reveals distinct vocabularies yet converging commitments to mutual dignity. Why is this ethical convergence vital for pluralistic global governance?',
+                        visualGlyph: '⚖️',
+                        options: [
+                            'Overlapping reciprocity norms let diverse cultures co-own shared rights without erasing identity.',
+                            'Ethical convergence proves all traditional philosophies copied a single twentieth-century charter.',
+                            'Shared human rights can function only after every nation adopts identical domestic legal codes.'
+                        ],
+                        correctAnswer: 'Overlapping reciprocity norms let diverse cultures co-own shared rights without erasing identity.',
+                        hint: 'Think of philosopher John Rawls’s overlapping consensus: different traditions can affirm shared human dignity from their own deep roots.',
+                        successMsg: 'Extended Abstract insight. Recognising overlapping commitments to dignity and reciprocity across traditions gives global human rights genuine legitimacy without imposing cultural uniformity.'
+                    },
+                    {
+                        conceptId: 50,
+                        conceptTitle: 'High-Leverage Youth Civic Agency & Systems Thinking',
+                        instruction: 'A Year 13 student group wants to strengthen global connection beyond one-off charity bake sales. Applying systems thinking to youth agency, which initiative delivers the highest durable impact across both local and global scales?',
+                        visualGlyph: '🌉',
+                        options: [
+                            'Partnering with sister schools on joint climate-audit data, ethical procurement, and civic submissions.',
+                            'Posting viral outrage threads online without coordinating concrete local policy or behavioural shifts.',
+                            'Postponing civic engagement completely until securing a formal diplomatic or parliamentary role.'
+                        ],
+                        correctAnswer: 'Partnering with sister schools on joint climate-audit data, ethical procurement, and civic submissions.',
+                        hint: 'Compare short-term performative gestures with sustained, reciprocal partnerships that shift institutional habits and amplify youth voice.',
+                        successMsg: 'Tino Pai Rawa Atu! High-leverage youth leadership connects reciprocal international partnership with concrete institutional change—proving global citizenship is practiced today, not deferred to adulthood.'
+                    }
+                ]
+            }
+        ];
+
+        /* =========================================================================
+         * 5. SAFE DOM HELPERS, CANOPY CONFETTI, OVERLAYS & DUAL-CODED BANNER
+         * ========================================================================= */
+        function shuffleArray(array) {
+            const copy = [...array];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function mountSvgTemplate(targetEl, templateId) {
+            if (!targetEl) return;
+            targetEl.replaceChildren();
+            const tpl = document.getElementById(templateId);
+            if (tpl && tpl.content) {
+                targetEl.appendChild(tpl.content.cloneNode(true));
+            }
+        }
+
+        function burstCanopyConfetti(x, y) {
+            const symbols = ['🌿', '🧭', '🕊️', '🌐', '✨', '💚', '🟣'];
+            for (let i = 0; i < 18; i++) {
+                const particle = document.createElement('div');
+                particle.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                particle.className = 'particle drop-shadow-sm';
+                particle.style.left = `${x}px`;
+                particle.style.top = `${y}px`;
+
+                const angle = Math.random() * Math.PI * 2;
+                const velocity = 65 + Math.random() * 130;
+                particle.style.setProperty('--tx', `calc(-50% + ${Math.cos(angle) * velocity}px)`);
+                particle.style.setProperty('--ty', `calc(-50% + ${Math.sin(angle) * velocity}px)`);
+                particle.style.setProperty('--rot', `${Math.random() * 240}deg`);
+
+                document.body.appendChild(particle);
+                scheduleSafeTimer(() => particle.remove(), 920);
+            }
+        }
+
+        function hideLoadingOverlayImmediate() {
+            clearTransitionTimers();
+            const loader = document.getElementById('loading-overlay');
+            if (loader) {
+                loader.classList.add('hidden', 'opacity-0', 'pointer-events-none');
+                loader.classList.remove('flex', 'pointer-events-auto');
+            }
+        }
+
+        function showFeedbackBanner(type, text, isLastQuestion = false) {
+            const banner = document.getElementById('field-clue-banner');
+            const label = document.getElementById('feedback-label');
+            const body = document.getElementById('feedback-text');
+            const actionRow = document.getElementById('feedback-action-row');
+            const nextLabel = document.getElementById('btn-next-brief-label');
+            if (!banner || !label || !body || !actionRow || !nextLabel) return;
+
+            GameState.lastFeedbackText = text;
+            banner.classList.remove(
+                'hidden',
+                'bg-fuchsia-50', 'border-fuchsia-300', 'text-fuchsia-950',
+                'bg-emerald-50', 'border-emerald-600', 'text-emerald-950'
+            );
+
+            if (type === 'hint') {
+                banner.classList.add('bg-fuchsia-50', 'border-fuchsia-300', 'text-fuchsia-950');
+                label.textContent = '🧭 Analytical Hint';
+                actionRow.classList.add('hidden');
+            } else {
+                banner.classList.add('bg-emerald-50', 'border-emerald-600', 'text-emerald-950');
+                label.textContent = '🌿 Principle Synthesis';
+                nextLabel.textContent = isLastQuestion ? 'Complete Module' : 'Next Case Brief';
+                actionRow.classList.remove('hidden');
+            }
+            body.textContent = text;
+        }
+
+        function hideFeedbackBanner() {
+            const banner = document.getElementById('field-clue-banner');
+            const actionRow = document.getElementById('feedback-action-row');
+            if (banner) banner.classList.add('hidden');
+            if (actionRow) actionRow.classList.add('hidden');
+            GameState.lastFeedbackText = '';
+        }
+
+        /* =========================================================================
+         * 6. HUB & MODULE RENDERING, STRICT MASTERY TRACKING & QA RESET HYGIENE
+         * ========================================================================= */
+        function getModuleMasteredCount(level) {
+            return level.questions.reduce((acc, q) => acc + (GameState.masteredConcepts.has(q.conceptId) ? 1 : 0), 0);
+        }
+
+        function resetQaUnlockButton() {
+            GameState.qaUnlockedAll = false;
+            const qaBtn = document.getElementById('btn-qa-unlock');
+            const qaIcon = document.getElementById('qa-unlock-icon');
+            const qaLabel = document.getElementById('qa-unlock-label');
+            if (qaBtn && qaIcon && qaLabel) {
+                qaBtn.className = 'game-btn bg-fuchsia-50 hover:bg-fuchsia-100 text-fuchsia-950 border-2 border-fuchsia-300 rounded-full px-3.5 py-1 text-xs sm:text-sm font-extrabold flex items-center gap-1.5 shadow-sm';
+                qaIcon.textContent = '🔓';
+                qaLabel.textContent = 'QA Unlock All: OFF';
+            }
+        }
+
+        function updateHubControls() {
+            const progressBadge = document.getElementById('hub-progress-badge');
+            if (progressBadge) {
+                progressBadge.textContent = `🛂 ${GameState.masteredConcepts.size} / 50 Concepts • ${GameState.completedLevels.size} / ${levelsData.length} Modules`;
+            }
+
+            const qaBtn = document.getElementById('btn-qa-unlock');
+            const qaIcon = document.getElementById('qa-unlock-icon');
+            const qaLabel = document.getElementById('qa-unlock-label');
+            if (qaBtn && qaIcon && qaLabel) {
+                if (GameState.qaUnlockedAll) {
+                    qaBtn.className = 'game-btn bg-emerald-800 hover:bg-emerald-700 text-white border-2 border-white rounded-full px-3.5 py-1 text-xs sm:text-sm font-extrabold flex items-center gap-1.5 shadow-md ring-2 ring-fuchsia-300';
+                    qaIcon.textContent = '✅';
+                    qaLabel.textContent = 'QA Unlock All: ON';
+                } else {
+                    qaBtn.className = 'game-btn bg-fuchsia-50 hover:bg-fuchsia-100 text-fuchsia-950 border-2 border-fuchsia-300 rounded-full px-3.5 py-1 text-xs sm:text-sm font-extrabold flex items-center gap-1.5 shadow-sm';
+                    qaIcon.textContent = '🔓';
+                    qaLabel.textContent = 'QA Unlock All: OFF';
+                }
+            }
+        }
+
+        function renderHub() {
+            updateHubControls();
+            const container = document.getElementById('map-nodes');
+            container.replaceChildren();
+
+            levelsData.forEach((level) => {
+                const isUnlocked = GameState.qaUnlockedAll || level.id <= GameState.unlockedLevel;
+                const masteredCount = getModuleMasteredCount(level);
+                const isCompleted = GameState.completedLevels.has(level.id) || masteredCount === level.questions.length;
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `game-btn p-4 sm:p-5 rounded-3xl border-2 sm:border-4 text-left flex items-center gap-3.5 sm:gap-4 w-full ${
+                    !isUnlocked
+                        ? 'bg-slate-200/90 border-white level-locked text-slate-400'
+                        : isCompleted
+                            ? 'bg-emerald-50/95 hover:bg-emerald-100/90 border-emerald-400 shadow-md'
+                            : 'bg-white/95 hover:bg-emerald-50/70 border-white shadow-md'
+                }`;
+
+                const iconDiv = document.createElement('div');
+                iconDiv.className = 'text-3xl sm:text-4xl drop-shadow-sm shrink-0';
+                iconDiv.textContent = !isUnlocked ? '🔒' : level.icon;
+
+                const contentDiv = document.createElement('div');
+                contentDiv.className = 'flex-1 min-w-0';
+
+                const topRow = document.createElement('div');
+                topRow.className = 'flex items-center justify-between gap-2';
+
+                const titleEl = document.createElement('div');
+                titleEl.className = 'text-sm sm:text-lg text-slate-800 truncate serif-heading';
+                titleEl.textContent = level.title;
+                topRow.appendChild(titleEl);
+
+                if (isUnlocked) {
+                    const pill = document.createElement('span');
+                    if (isCompleted) {
+                        pill.className = 'shrink-0 text-[11px] bg-emerald-700 text-white px-2.5 py-0.5 rounded-full font-extrabold';
+                        pill.textContent = '5/5 Verified';
+                    } else {
+                        pill.className = 'shrink-0 text-[11px] bg-fuchsia-50 text-fuchsia-950 border border-fuchsia-200 px-2.5 py-0.5 rounded-full font-extrabold';
+                        pill.textContent = `${masteredCount}/5 Cases`;
+                    }
+                    topRow.appendChild(pill);
+                }
+
+                const soloEl = document.createElement('div');
+                soloEl.className = `text-[11px] sm:text-xs font-extrabold uppercase tracking-wider mt-1 truncate ${!isUnlocked ? 'text-slate-400' : 'text-teal-800'}`;
+                soloEl.textContent = !isUnlocked ? 'Locked • Complete previous module' : level.stage;
+
+                const subEl = document.createElement('div');
+                subEl.className = `text-xs font-medium mt-0.5 truncate ${!isUnlocked ? 'text-slate-400' : 'text-slate-600'}`;
+                subEl.textContent = level.subject;
+
+                contentDiv.appendChild(topRow);
+                contentDiv.appendChild(soloEl);
+                contentDiv.appendChild(subEl);
+                btn.appendChild(iconDiv);
+                btn.appendChild(contentDiv);
+
+                if (isUnlocked) {
+                    btn.addEventListener('click', () => {
+                        if (GameState.isTransitioning) return;
+                        loadLevel(level, false);
+                    });
+                }
+                container.appendChild(btn);
+            });
+        }
+
+        function renderLevelMilestones(level) {
+            const progressContainer = document.getElementById('level-progress');
+            if (!progressContainer || !level) return;
+            progressContainer.replaceChildren();
+
+            level.questions.forEach((q, idx) => {
+                const isMastered = GameState.masteredConcepts.has(q.conceptId);
+                const marker = document.createElement('span');
+                marker.textContent = '◆';
+                marker.setAttribute('aria-label', `Case ${idx + 1}: ${isMastered ? 'Mastered' : 'Pending'}`);
+                marker.className = `text-xs sm:text-base leading-none ${isMastered ? 'milestone-filled text-emerald-700' : 'milestone-empty text-slate-300'}`;
+                progressContainer.appendChild(marker);
+            });
+        }
+
+        function loadLevel(level, isNextQuestion = false) {
+            clearPendingTimers();
+            SpeechEngine.stop();
+            hideLoadingOverlayImmediate();
+            hideFeedbackBanner();
+
+            GameState.currentLevelObj = level;
+            GameState.currentScreen = 'level';
+            GameState.hasMasteredCurrentQuestion = false;
+            GameState.hasAdvancedCurrentQuestion = false;
+            GameState.isTransitioning = false;
+
+            if (!isNextQuestion) {
+                GameState.currentQuestionIndex = 0;
+                document.getElementById('screen-hub').classList.replace('slide-in-right', 'slide-out-left');
+                document.getElementById('screen-level').classList.replace('slide-out-right', 'slide-in-right');
+            }
+
+            const currentQ = level.questions[GameState.currentQuestionIndex];
+            renderLevelMilestones(level);
+
+            document.getElementById('level-stage-badge').textContent = `${level.stage} • Case ${GameState.currentQuestionIndex + 1} of ${level.questions.length} (Concept #${currentQ.conceptId})`;
+            document.getElementById('level-concept-title').textContent = currentQ.conceptTitle;
+            document.getElementById('level-instruction').textContent = currentQ.instruction;
+            document.getElementById('level-visual-glyph').textContent = currentQ.visualGlyph;
+
+            const charEl = document.getElementById('level-character');
+            mountSvgTemplate(charEl, level.characterId);
+            charEl.className = 'z-10 transform scale-90 sm:scale-100 origin-bottom filter drop-shadow-xl animate-float';
+
+            // Unbiased Fisher-Yates shuffle on every render
+            const shuffledOptions = shuffleArray(currentQ.options);
+            const optionsContainer = document.getElementById('level-options');
+            optionsContainer.replaceChildren();
+
+            const letters = ['A', 'B', 'C'];
+            const colors = [
+                'bg-emerald-50/90 border-emerald-300 text-slate-900',
+                'bg-teal-50/90 border-teal-300 text-slate-900',
+                'bg-fuchsia-50/80 border-fuchsia-300 text-slate-900'
+            ];
+
+            shuffledOptions.forEach((opt, idx) => {
+                const row = document.createElement('div');
+                row.className = 'flex items-stretch gap-2 sm:gap-3 w-full';
+
+                const baseClass = `option-answer-btn game-btn ${colors[idx % colors.length]} hover:brightness-95 font-semibold text-sm sm:text-base py-3.5 px-4 sm:py-4 sm:px-5 rounded-2xl border-2 sm:border-4 flex-1 h-auto min-h-[72px] sm:min-h-[80px] whitespace-normal break-words leading-snug text-left flex items-center gap-3 shadow-md relative overflow-hidden`;
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = baseClass;
+                btn.dataset.baseClass = baseClass;
+                btn.dataset.cooldown = 'false';
+
+                const badge = document.createElement('span');
+                badge.className = 'w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white border-2 border-teal-300 text-emerald-950 font-extrabold text-xs sm:text-sm flex items-center justify-center shrink-0';
+                badge.textContent = letters[idx];
+
+                const textSpan = document.createElement('span');
+                textSpan.className = 'relative z-10 flex-1';
+                textSpan.textContent = opt;
+
+                btn.appendChild(badge);
+                btn.appendChild(textSpan);
+                btn.addEventListener('click', () => checkAnswer(opt, level, btn));
+
+                const ttsOptionBtn = document.createElement('button');
+                ttsOptionBtn.type = 'button';
+                ttsOptionBtn.dataset.silentClick = 'true';
+                ttsOptionBtn.className = 'option-tts-btn game-btn bg-white/95 hover:bg-teal-50 border-teal-300 text-teal-900 rounded-2xl border-2 sm:border-4 px-3.5 sm:px-4 flex items-center justify-center text-lg sm:text-xl shadow-md shrink-0';
+                ttsOptionBtn.title = `Listen to Position ${letters[idx]}`;
+                ttsOptionBtn.setAttribute('aria-label', `Listen to choice ${letters[idx]}: ${opt}`);
+                ttsOptionBtn.textContent = '🔊';
+                ttsOptionBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    if (GameState.isTransitioning) return;
+                    SpeechEngine.toggleSpeak(opt, btn, `option-${currentQ.conceptId}-${idx}`);
+                });
+
+                row.appendChild(btn);
+                row.appendChild(ttsOptionBtn);
+                optionsContainer.appendChild(row);
+            });
+
+            const playArea = document.getElementById('level-playarea');
+            if (playArea) playArea.scrollTop = 0;
+
+            if (GameState.autoReadQuestions) {
+                const instructionBox = document.getElementById('instruction-box');
+                SpeechEngine.speak(currentQ.instruction, instructionBox, `prompt-${currentQ.conceptId}`);
+            }
+        }
+
+        function checkAnswer(selected, level, btnElement) {
+            if (GameState.hasMasteredCurrentQuestion || GameState.isTransitioning) return;
+
+            const currentQ = level.questions[GameState.currentQuestionIndex];
+            const allAnswerBtns = document.getElementById('level-options').querySelectorAll('.option-answer-btn');
+
+            if (selected === currentQ.correctAnswer) {
+                GameState.hasMasteredCurrentQuestion = true;
+                GameState.masteredConcepts.add(currentQ.conceptId);
+                SoundManager.playSuccess();
+
+                allAnswerBtns.forEach((b) => { b.disabled = true; });
+                btnElement.className = 'option-answer-btn game-btn bg-emerald-800 border-emerald-900 text-white font-semibold text-sm sm:text-base py-3.5 px-4 sm:py-4 sm:px-5 rounded-2xl border-2 sm:border-4 flex-1 h-auto min-h-[72px] sm:min-h-[80px] whitespace-normal break-words leading-snug text-left flex items-center gap-3 z-10 transition-all duration-200 shadow-lg ring-2 ring-emerald-300';
+
+                renderLevelMilestones(level);
+                const isLastQuestion = GameState.currentQuestionIndex === level.questions.length - 1;
+                showFeedbackBanner('success', currentQ.successMsg, isLastQuestion);
+
+                const rect = btnElement.getBoundingClientRect();
+                burstCanopyConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2);
+
+                const charEl = document.getElementById('level-character');
+                charEl.classList.remove('animate-float');
+                void charEl.offsetWidth;
+                charEl.classList.add('animate-mastery-settle');
+
+                const feedbackBanner = document.getElementById('field-clue-banner');
+                SpeechEngine.speak(currentQ.successMsg, feedbackBanner, `feedback-success-${currentQ.conceptId}`);
+            } else {
+                SoundManager.playError();
+
+                if (btnElement.dataset.cooldown !== 'true') {
+                    btnElement.dataset.cooldown = 'true';
+                    btnElement.className = 'option-answer-btn game-btn bg-rose-800 border-rose-900 text-white font-semibold text-sm sm:text-base py-3.5 px-4 sm:py-4 sm:px-5 rounded-2xl border-2 sm:border-4 flex-1 h-auto min-h-[72px] sm:min-h-[80px] whitespace-normal break-words leading-snug text-left flex items-center gap-3 shadow-md';
+
+                    scheduleSafeTimer(() => {
+                        if (!GameState.hasMasteredCurrentQuestion && btnElement.isConnected) {
+                            btnElement.className = btnElement.dataset.baseClass;
+                        }
+                        btnElement.dataset.cooldown = 'false';
+                    }, 620);
+                }
+
+                const charEl = document.getElementById('level-character');
+                charEl.classList.remove('animate-float');
+                void charEl.offsetWidth;
+                charEl.classList.add('error-shake');
+                scheduleSafeTimer(() => {
+                    charEl.classList.remove('error-shake');
+                    charEl.classList.add('animate-float');
+                }, 380);
+
+                showFeedbackBanner('hint', currentQ.hint, false);
+                const feedbackBanner = document.getElementById('field-clue-banner');
+                SpeechEngine.speak(`Re-evaluate this variable. ${currentQ.hint}`, feedbackBanner, `feedback-hint-${currentQ.conceptId}`);
+            }
+        }
+
+        function advanceCurrentBrief() {
+            if (
+                GameState.currentScreen !== 'level' ||
+                !GameState.currentLevelObj ||
+                !GameState.hasMasteredCurrentQuestion ||
+                GameState.hasAdvancedCurrentQuestion ||
+                GameState.isTransitioning
+            ) {
+                return;
+            }
+
+            GameState.hasAdvancedCurrentQuestion = true;
+            GameState.isTransitioning = true;
+            SpeechEngine.stop();
+
+            const level = GameState.currentLevelObj;
+            if (GameState.currentQuestionIndex < level.questions.length - 1) {
+                const loader = document.getElementById('loading-overlay');
+                if (loader) {
+                    loader.classList.remove('hidden', 'pointer-events-none');
+                    loader.classList.add('flex', 'pointer-events-auto');
+                    loadingFadeTimer = window.setTimeout(() => {
+                        loadingFadeTimer = null;
+                        loader.classList.remove('opacity-0');
+                    }, 15);
+                }
+
+                levelTransitionTimer = window.setTimeout(() => {
+                    levelTransitionTimer = null;
+                    if (GameState.currentScreen !== 'level') {
+                        hideLoadingOverlayImmediate();
+                        return;
+                    }
+                    GameState.currentQuestionIndex++;
+                    loadLevel(level, true);
+                }, 460);
+            } else {
+                GameState.isTransitioning = false;
+                GameState.completedLevels.add(level.id);
+
+                if (GameState.unlockedLevel === level.id && level.id < levelsData.length) {
+                    GameState.unlockedLevel++;
+                    GameState.savedProgressLevel = Math.max(GameState.savedProgressLevel, GameState.unlockedLevel);
+                }
+
+                if (level.id === levelsData.length) {
+                    mountSvgTemplate(document.getElementById('finale-kereru'), 'svg-kereru');
+                    const finaleMsg = document.getElementById('finale-msg');
+                    const masteredTotal = GameState.masteredConcepts.size;
+                    if (finaleMsg) {
+                        finaleMsg.textContent = masteredTotal === 50
+                            ? "You have completed Kererū's Advanced Global Connection Journey across all 50 senior secondary case briefs—demonstrating analytical fluency from geopolitical foundations to Extended Abstract global leadership."
+                            : `Module 10 complete! You have currently verified ${masteredTotal} of 50 case briefs across Kererū's Advanced Global Connection Journey. Return to the Atlas to verify any remaining modules, or reset progress to start fresh.`;
+                    }
+                    const modal = document.getElementById('modal-finale');
+                    modal.classList.remove('hidden');
+                    scheduleSafeTimer(() => document.getElementById('finale-box').classList.remove('scale-95'), 15);
+                    SpeechEngine.speak(
+                        masteredTotal === 50
+                            ? "Tino Pai Rawa Atu! You completed all 50 case briefs in Kererū's Advanced Global Connection Journey."
+                            : `Module 10 complete! You have verified ${masteredTotal} of 50 case briefs in Kererū's Advanced Global Connection Journey.`,
+                        null,
+                        'modal-finale'
+                    );
+                } else {
+                    const modal = document.getElementById('modal-success');
+                    modal.classList.remove('hidden');
+                    scheduleSafeTimer(() => document.getElementById('success-box').classList.remove('scale-95'), 15);
+                    SpeechEngine.speak(`Ka pai! Module ${level.id} complete. Your dossier is verified.`, null, 'modal-success');
+                }
+            }
+        }
+
+        function closeAllModals(immediate = false) {
+            SpeechEngine.stop();
+            const modalConfigs = [
+                { modalId: 'modal-educator', boxId: 'educator-box' },
+                { modalId: 'modal-success', boxId: 'success-box' },
+                { modalId: 'modal-finale', boxId: 'finale-box' }
+            ];
+            modalConfigs.forEach(({ modalId, boxId }) => {
+                const modal = document.getElementById(modalId);
+                const box = document.getElementById(boxId);
+                if (modal && !modal.classList.contains('hidden')) {
+                    if (box) box.classList.add('scale-95');
+                    if (immediate) {
+                        modal.classList.add('hidden');
+                    } else {
+                        scheduleSafeTimer(() => modal.classList.add('hidden'), 150);
+                    }
+                }
+            });
+        }
+
+        function returnToHub() {
+            closeAllModals(true); // Synchronous cleanup prevents modal soft-lock when clearing timers
+            clearPendingTimers();
+            SpeechEngine.stop();
+            hideLoadingOverlayImmediate();
+            hideFeedbackBanner();
+
+            GameState.currentScreen = 'hub';
+            GameState.hasMasteredCurrentQuestion = false;
+            GameState.hasAdvancedCurrentQuestion = false;
+            GameState.isTransitioning = false;
+
+            document.getElementById('screen-level').classList.replace('slide-in-right', 'slide-out-right');
+            document.getElementById('screen-hub').classList.replace('slide-out-left', 'slide-in-right');
+            renderHub();
+        }
+
+        function restartJourneyAndResetQa() {
+            closeAllModals(true);
+            clearPendingTimers();
+            SpeechEngine.stop();
+            hideLoadingOverlayImmediate();
+            hideFeedbackBanner();
+
+            GameState.unlockedLevel = 1;
+            GameState.savedProgressLevel = 1;
+            resetQaUnlockButton();
+            GameState.completedLevels.clear();
+            GameState.masteredConcepts.clear();
+            GameState.currentLevelObj = null;
+            GameState.currentQuestionIndex = 0;
+            GameState.hasMasteredCurrentQuestion = false;
+            GameState.hasAdvancedCurrentQuestion = false;
+            GameState.isTransitioning = false;
+
+            returnToHub();
+        }
+
+        /* =========================================================================
+         * 7. SINGLE-BIND INITIALIZATION ON WINDOW LOAD (WITH CONCURRENCY GUARDS)
+         * ========================================================================= */
+        window.onload = () => {
+            SpeechEngine.loadVoices();
+            mountSvgTemplate(document.getElementById('hub-badge'), 'svg-kereru');
+
+            // Permanently responsive Atlas Back control
+            document.getElementById('btn-back').addEventListener('click', () => {
+                returnToHub();
+            });
+
+            // Hub QA Unlock All toggle preserving earned progress
+            document.getElementById('btn-qa-unlock').addEventListener('click', () => {
+                if (GameState.isTransitioning) return;
+                GameState.qaUnlockedAll = !GameState.qaUnlockedAll;
+                if (!GameState.qaUnlockedAll) {
+                    GameState.unlockedLevel = GameState.savedProgressLevel;
+                }
+                renderHub();
+            });
+
+            // Hub Reset Progress button
+            document.getElementById('btn-reset-hub').addEventListener('click', () => {
+                if (GameState.isTransitioning) return;
+                restartJourneyAndResetQa();
+            });
+
+            // Self-paced Next Case Brief / Complete Module button
+            document.getElementById('btn-next-brief').addEventListener('click', () => {
+                advanceCurrentBrief();
+            });
+
+            // Feedback Banner Replay / Stop toggle
+            document.getElementById('btn-listen-feedback').addEventListener('click', () => {
+                if (GameState.isTransitioning || !GameState.lastFeedbackText) return;
+                const banner = document.getElementById('field-clue-banner');
+                SpeechEngine.toggleSpeak(GameState.lastFeedbackText, banner, 'feedback-replay');
+            });
+
+            // Modals: Success & Finale (synchronous cleanup via returnToHub)
+            document.getElementById('btn-next').addEventListener('click', () => {
+                returnToHub();
+            });
+
+            document.getElementById('btn-restart').addEventListener('click', () => {
+                restartJourneyAndResetQa();
+            });
+
+            // Top-Right Audio & Voice Utility Controls (Guarded against isTransitioning)
+            document.getElementById('btn-speech').addEventListener('click', () => {
+                if (GameState.isTransitioning) return;
+                if (GameState.currentScreen === 'hub') {
+                    const hubEl = document.getElementById('hub-instruction');
+                    SpeechEngine.toggleSpeak(hubEl.textContent, hubEl, 'hub-instruction');
+                } else if (GameState.currentScreen === 'level' && GameState.currentLevelObj) {
+                    const q = GameState.currentLevelObj.questions[GameState.currentQuestionIndex];
+                    const box = document.getElementById('instruction-box');
+                    SpeechEngine.toggleSpeak(q.instruction, box, `prompt-${q.conceptId}`);
+                }
+            });
+
+            document.getElementById('btn-speed').addEventListener('click', () => {
+                if (GameState.isTransitioning) return;
+                const mode = SpeechPacing.cycle();
+                document.getElementById('speed-icon').textContent = mode.icon;
+                document.getElementById('speed-label').textContent = mode.label;
+                document.getElementById('speed-short').textContent = mode.shortLabel;
+                document.getElementById('btn-speed').title = mode.title;
+
+                if (GameState.currentScreen === 'hub') {
+                    SpeechEngine.speak(document.getElementById('hub-instruction').textContent, null, 'hub-speed-preview');
+                } else if (GameState.currentScreen === 'level' && GameState.currentLevelObj) {
+                    const q = GameState.currentLevelObj.questions[GameState.currentQuestionIndex];
+                    SpeechEngine.speak(q.instruction, document.getElementById('instruction-box'), `prompt-${q.conceptId}`);
+                }
+            });
+
+            document.getElementById('btn-music').addEventListener('click', () => {
+                if (GameState.isTransitioning) return;
+                SoundManager.toggleMusic();
+            });
+
+            document.getElementById('btn-sfx').addEventListener('click', () => {
+                if (GameState.isTransitioning) return;
+                SoundManager.toggleSfx();
+            });
+
+            // Case Brief Card Click & Keyboard Enter/Space Narration Toggle
+            const instructionBox = document.getElementById('instruction-box');
+            const togglePromptNarration = () => {
+                if (GameState.isTransitioning) return;
+                if (GameState.currentScreen === 'level' && GameState.currentLevelObj) {
+                    const q = GameState.currentLevelObj.questions[GameState.currentQuestionIndex];
+                    SpeechEngine.toggleSpeak(q.instruction, instructionBox, `prompt-${q.conceptId}`);
+                }
+            };
+            instructionBox.addEventListener('click', togglePromptNarration);
+            instructionBox.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    togglePromptNarration();
+                }
+            });
+
+            // Mobile Scroll Hint Button
+            document.getElementById('btn-scroll-hint').addEventListener('click', () => {
+                const optionsEl = document.getElementById('level-options');
+                if (optionsEl) {
+                    optionsEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            });
+
+            // Educator Notes Modal & Single-Voice Selector (Guarded against isTransitioning)
+            document.getElementById('btn-educator').addEventListener('click', () => {
+                if (GameState.isTransitioning) return;
+                SpeechEngine.stop();
+                SpeechEngine.loadVoices();
+                document.getElementById('modal-educator').classList.remove('hidden');
+                scheduleSafeTimer(() => document.getElementById('educator-box').classList.remove('scale-95'), 15);
+            });
+
+            document.getElementById('btn-close-educator').addEventListener('click', () => {
+                closeAllModals(false);
+            });
+
+            document.getElementById('voice-select').addEventListener('change', (e) => {
+                if (GameState.isTransitioning) {
+                    e.target.value = SpeechEngine.currentVoice ? SpeechEngine.currentVoice.voiceURI : '';
+                    return;
+                }
+                SpeechEngine.userSelectedVoiceURI = e.target.value;
+                const found = SpeechEngine.availableEnglishVoices.find((v) => v.voiceURI === SpeechEngine.userSelectedVoiceURI);
+                if (found) {
+                    SpeechEngine.currentVoice = found;
+                    SpeechEngine.updateActiveVoiceBadge();
+                }
+            });
+
+            document.getElementById('toggle-autoread').addEventListener('change', (e) => {
+                if (GameState.isTransitioning) {
+                    e.target.checked = GameState.autoReadQuestions;
+                    return;
+                }
+                GameState.autoReadQuestions = Boolean(e.target.checked);
+                if (!GameState.autoReadQuestions) SpeechEngine.stop();
+            });
+
+            document.getElementById('btn-test-voice').addEventListener('click', (e) => {
+                if (GameState.isTransitioning) return;
+                const sample = "Kia ora! Welcome to Kererū's Advanced Global Connection Journey for NZC Levels 6–8 across Aotearoa and Te Moana-nui-a-Kiwa—evaluating over 7,000+ languages, the 2015–2016 flag debate, 23.5° axial obliquity, 0.03% atoll emissions, Te Awa Tupua—the Whanganui River, UNCLOS arbitration, peer tuakana-teina mentoring, formal Pōwhiri on the marae ātea, and Te Tiriti o Waitangi.";
+                SpeechEngine.toggleSpeak(sample, e.currentTarget, 'test-voice-sample');
+            });
+
+            // Global Keyboard Shortcuts: Escape closes modals; Enter advances mastered brief
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    const anyModalOpen = ['modal-educator', 'modal-success', 'modal-finale'].some(
+                        (id) => !document.getElementById(id)?.classList.contains('hidden')
+                    );
+                    if (anyModalOpen) {
+                        e.preventDefault();
+                        closeAllModals(false);
+                    }
+                    return;
+                }
+
+                if (e.key === 'Enter') {
+                    const activeEl = document.activeElement;
+                    const isFocusedInteractive = activeEl && (
+                        activeEl.tagName === 'BUTTON' ||
+                        activeEl.tagName === 'SELECT' ||
+                        activeEl.tagName === 'INPUT' ||
+                        activeEl.tagName === 'A' ||
+                        activeEl.id === 'instruction-box'
+                    );
+                    const anyModalOpen = ['modal-educator', 'modal-success', 'modal-finale'].some(
+                        (id) => !document.getElementById(id)?.classList.contains('hidden')
+                    );
+                    if (!isFocusedInteractive && !anyModalOpen && GameState.currentScreen === 'level' && GameState.hasMasteredCurrentQuestion) {
+                        e.preventDefault();
+                        advanceCurrentBrief();
+                    }
+                }
+            });
+
+            // Global tactile click SFX respecting data-silent-click="true"
+            document.body.addEventListener('click', (e) => {
+                const btn = e.target.closest('.game-btn');
+                if (btn && btn.dataset.silentClick !== 'true') {
+                    SoundManager.playClick();
+                }
+            });
+
+            renderHub();
+        };
+    </script>
+</body>
+</html>
